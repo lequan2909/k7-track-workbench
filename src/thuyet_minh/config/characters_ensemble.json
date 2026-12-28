@@ -1,0 +1,136 @@
+{
+  "ensemble": [
+    {
+      "id": "fenrir",
+      "name": "Minh Dũng",
+      "gender": "male",
+      "age_group": "young_adult",
+      "archetype": "action_hero",
+      "timbre": "Mạnh mẽ, vang, dứt khoát, hào khí",
+      "personality": "Cương trực, dũng cảm, quyết đoán",
+      "best_roles": ["nam chính", "hành động", "tướng quân", "chiến binh", "cảnh sát"],
+      "identity_lock": true
+    },
+    {
+      "id": "enceladus",
+      "name": "Thanh Bình",
+      "gender": "male",
+      "age_group": "young_adult",
+      "archetype": "scholar",
+      "timbre": "Trầm ấm, dịu dàng, phát âm chuẩn",
+      "personality": "Điềm đạm, ấm áp, tri thức, tình cảm",
+      "best_roles": ["học giả", "bác sĩ", "thư sinh", "nam chính ngôn tình", "nghệ sĩ"],
+      "identity_lock": true
+    },
+    {
+      "id": "charon",
+      "name": "Bá Đạo",
+      "gender": "male",
+      "age_group": "senior",
+      "archetype": "leader",
+      "timbre": "Trầm đục, uy quyền, dạn dày sương gió",
+      "personality": "Bản lĩnh, uy nghi, thâm sâu, quyết liệt",
+      "best_roles": ["hoàng đế", "bố già", "thủ lĩnh", "đại ca", "trưởng lão", "lão tướng"],
+      "identity_lock": true
+    },
+    {
+      "id": "orus",
+      "name": "Hải Nam",
+      "gender": "male",
+      "age_group": "young_adult",
+      "archetype": "comedic",
+      "timbre": "Sáng, lanh lợi, phóng khoáng, vui tính",
+      "personality": "Hào sảng, hài hước, trung thành, nhiệt huyết",
+      "best_roles": ["đồng đội", "lãng tử", "hài hước", "kiếm khách", "thiếu gia"],
+      "identity_lock": true
+    },
+    {
+      "id": "umbriel",
+      "name": "Hắc Long",
+      "gender": "male",
+      "age_group": "adult",
+      "archetype": "villain",
+      "timbre": "Lạnh lùng, thâm trầm, rít qua kẽ răng, mỉa mai",
+      "personality": "Tàn nhẫn, mưu mô, nguy hiểm, khó lường",
+      "best_roles": ["phản diện", "trùm cuối", "sát thủ", "độc ác", "kẻ thù", "gián điệp"],
+      "identity_lock": true
+    },
+    {
+      "id": "algieba",
+      "name": "Đức Trí",
+      "gender": "male",
+      "age_group": "adult",
+      "archetype": "advisor",
+      "timbre": "Điềm tĩnh, tự tin, đĩnh đạc",
+      "personality": "Sâu sắc, thông thái, công tâm, thận trọng",
+      "best_roles": ["cố vấn", "luật sư", "thẩm phán", "thương gia", "thủ lĩnh thứ hai"],
+      "identity_lock": true
+    },
+    {
+      "id": "ly",
+      "name": "Trúc Ly",
+      "gender": "female",
+      "age_group": "young_adult",
+      "archetype": "narrator",
+      "timbre": "Chuẩn phát thanh, ấm, truyền cảm, tròn vành rõ chữ",
+      "personality": "Dịu dàng, đằm thắm, tinh tế, thanh lịch",
+      "best_roles": ["nữ chính", "người dẫn chuyện", "tự sự", "phát thanh viên"],
+      "identity_lock": true
+    },
+    {
+      "id": "kore",
+      "name": "Ngọc Nhi",
+      "gender": "female",
+      "age_group": "young_adult",
+      "archetype": "heroine",
+      "timbre": "Trong veo, ngọt ngào, mềm mại, thanh thoát",
+      "personality": "Ngây thơ, trong sáng, đáng yêu, lạc quan",
+      "best_roles": ["tiểu thư", "em gái", "nữ sinh", "thiếu nữ", "bạn gái"],
+      "identity_lock": true
+    },
+    {
+      "id": "callirrhoe",
+      "name": "Diễm My",
+      "gender": "female",
+      "age_group": "adult",
+      "archetype": "charming",
+      "timbre": "Sắc sảo, kiêu sa, quyến rũ, kiêu kỳ",
+      "personality": "Tự tin, bản lĩnh, quyến rũ, thông minh",
+      "best_roles": ["nữ hoàng", "mỹ nhân", "nữ điệp viên", "tài phiệt", "tiểu thư quyền quý"],
+      "identity_lock": true
+    },
+    {
+      "id": "leda",
+      "name": "Ánh Nguyệt",
+      "gender": "female",
+      "age_group": "senior",
+      "archetype": "mother",
+      "timbre": "Chững chạc, nội tâm, ấm áp, sâu sắc",
+      "personality": "Bao dung, đôn hậu, kiên cường, giàu đức hy sinh",
+      "best_roles": ["mẹ", "bác sĩ", "quý phu nhân", "cô giáo", "nữ trưởng bối"],
+      "identity_lock": true
+    },
+    {
+      "id": "aoede",
+      "name": "Mộc Lan",
+      "gender": "female",
+      "age_group": "young_adult",
+      "archetype": "warrior",
+      "timbre": "Đanh thép, dũng cảm, tự tin, dứt khoát",
+      "personality": "Mạnh mẽ, quả cảm, kiên định, hào khí",
+      "best_roles": ["nữ tướng", "nữ hiệp", "chiến binh", "mật vụ", "cảnh sát"],
+      "identity_lock": true
+    },
+    {
+      "id": "autonoe",
+      "name": "Tú Anh",
+      "gender": "female",
+      "age_group": "young_adult",
+      "archetype": "scout",
+      "timbre": "Nhanh nhẹn, thông minh, sắc bén, hoạt bát",
+      "personality": "Lanh lợi, cơ trí, mẫn tiệp, nhiệt tình",
+      "best_roles": ["trinh sát", "đồng đội nữ", "nữ hiệp giang hồ", "nữ phụ năng động"],
+      "identity_lock": true
+    }
+  ]
+}

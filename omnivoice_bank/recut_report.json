@@ -1,0 +1,452 @@
+[
+ {
+  "spk": "leda",
+  "emo": "angry",
+  "ok": true,
+  "sec": 7.41,
+  "note": "giữ nguyên",
+  "text": "Tao nói rõ rồi, đừng tự ý lấy đồ trên bàn tao nữa, sao mày cứ coi lời tao như gió thoảng vậy, mày định ép tao phải làm lớn chuyện hả?",
+  "heard": "Tao nói rõ rồi, đừng tự ý lấy đồ trên bàn tao nữa. Sao mày cứ coi lời tao như gió thoảng vậy? Mày định ép tao phải làm lớn chuyện hả?",
+  "similarity": 1.0
+ },
+ {
+  "spk": "leda",
+  "emo": "happy",
+  "ok": true,
+  "sec": 8.46,
+  "note": "cắt 8.46s/11.91s, nghỉ 160ms",
+  "text": "Anh yêu, bác sĩ bảo em đã hoàn toàn bình phục rồi, không còn dấu hiệu bệnh tật gì nữa, em vui sướng như được sinh ra một lần nữa vậy.",
+  "heard": "Anh yêu, bác sĩ bảo em đã hoàn toàn bình phục rồi, không còn dấu hiệu bệnh tật gì nữa thế. Em vui sướng như được sinh ra một lần nữa vậy.",
+  "similarity": 0.985
+ },
+ {
+  "spk": "leda",
+  "emo": "normal",
+  "ok": true,
+  "sec": 8.87,
+  "note": "giữ nguyên",
+  "text": "Bạn đừng hỏi mình “sao khó tính”, vì bạn đổi lịch liên tục, hủy phút chót, rồi bắt mình hiểu, hiểu gì khi bạn coi thời gian người khác rẻ vậy?",
+  "heard": "Bạn đừng hỏi mình sao khó tính, vì bạn đổi lịch liên tục, hủy phút chót, rồi bắt mình hiểu. Hiểu gì khi bạn coi thời gian người khác rẻ vậy?",
+  "similarity": 1.0
+ },
+ {
+  "spk": "fenrir",
+  "emo": "angry",
+  "ok": true,
+  "sec": 6.57,
+  "note": "giữ nguyên",
+  "text": "Đừng có đổ lỗi cho hoàn cảnh nữa, nhìn thẳng vào sự yếu kém của mình đi, tôi không còn đủ kiên nhẫn để nghe thêm bất cứ lời than vãn nào từ cậu nữa đâu!",
+  "heard": "Đừng có đổ lỗi cho hoàn cảnh nữa. Nhìn thẳng vào sự yêu kém của mình đi. Tôi không còn đủ kiên nhẫn để nghe thêm bất cứ lời than vãn nào từ cậu nữa đâu.",
+  "similarity": 0.991
+ },
+ {
+  "spk": "fenrir",
+  "emo": "sad",
+  "ok": true,
+  "sec": 10.01,
+  "note": "giữ nguyên",
+  "text": "Bà ngoại mất rồi, thế giới của con như sụp đổ, người duy nhất yêu thương con vô điều kiện trên đời này cũng đã bỏ con mà đi rồi.",
+  "heard": "Bà ngoại mất rồi, thế giới của con như sụp đổ. Người duy nhất yêu thương con vô điều kiện trên đời này cũng đã bỏ con mà đi rồi.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "fenrir",
+  "emo": "happy",
+  "ok": true,
+  "sec": 8.94,
+  "note": "giữ nguyên",
+  "text": "Cảm ơn anh vì buổi hẹn hò lãng mạn tối nay, hoa đẹp nến lung linh và người yêu thì tuyệt vời, em cảm thấy mình như nàng công chúa hạnh phúc nhất.",
+  "heard": "Cảm ơn anh vì buổi hẹn hò lãng mạn tối nay. Hoa đẹp, nến lung linh và người yêu thì tuyệt vời. Em cảm thấy mình như nàng công chúa hạnh phúc nhất.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "ly",
+  "emo": "normal",
+  "ok": true,
+  "sec": 6.28,
+  "note": "giữ nguyên",
+  "text": "Em ơi, anh muốn mời em đi ăn kem tối nay, vì hôm nay em đã cố gắng quá giỏi, anh tự hào và thương em nhiều!",
+  "heard": "Em ơi, anh muốn mời em đi ăn kem tối nay vì hôm nay em đã cố gắng quá giỏi, anh tự hào và thương em nhiều.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "enceladus",
+  "emo": "angry",
+  "ok": true,
+  "sec": 9.64,
+  "note": "giữ nguyên",
+  "text": "Dừng lại! Anh va quẹt vào người ta ngã lăn ra đường mà dám tăng ga bỏ chạy à? Mọi người ơi chặn đầu xe cái thằng vô lương tâm, vô đạo đức kia lại giúp tôi với!",
+  "heard": "Dừng lại! Anh va quẹt vào người ta ngã lăn ra đường mà dám tăng ga bỏ chạy à? Mọi người ơi! Chặn đầu xe cái thằng vô lương tâm vô đạo đức kia lại giúp tôi với!",
+  "similarity": 1.0
+ },
+ {
+  "spk": "enceladus",
+  "emo": "happy",
+  "ok": true,
+  "sec": 6.89,
+  "note": "cắt 6.89s/11.83s, nghỉ 300ms",
+  "text": "Chúc mừng sinh nhật bà nội yêu quý, nhìn bà cười móm mém khi nhận quà mà cả nhà ai cũng vui lây.",
+  "heard": "Chúc mừng sinh nhật bà nội yêu quý. Nhìn bà cười móm mém khi nhận quà mà cả nhà ai cũng vui lây.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "enceladus",
+  "emo": "normal",
+  "ok": true,
+  "sec": 8.05,
+  "note": "giữ nguyên",
+  "text": "Này cậu, tớ vừa tìm được một quán cà phê view sân thượng cực chill, tối nay tụi mình lên đó hóng gió và tâm sự loài chim biển nhé!",
+  "heard": "Này cậu, tớ vừa tìm được một quán cà phê view sân thượng cực chiêu. Tối nay tụi mình lên đó hóng gió và tâm sự loài chim biển nhé.",
+  "similarity": 0.98
+ },
+ {
+  "spk": "kore",
+  "emo": "angry",
+  "ok": true,
+  "sec": 6.42,
+  "note": "giữ nguyên",
+  "text": "Mày tưởng mày là ai mà dám ra lệnh cho tao, ở cái đất này chưa đến lượt mày lên tiếng đâu, biết điều thì ngậm mồm lại!",
+  "heard": "Mày tưởng mày là ai mà dám ra lệnh cho tao? Ở cái đất này chưa đến lượt mày lên tiếng đâu. Biết điều thì ngậm mồm lại.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "kore",
+  "emo": "sad",
+  "ok": true,
+  "sec": 6.71,
+  "note": "cắt 6.71s/13.69s, nghỉ 640ms",
+  "text": "Tại sao ông trời lại bất công như vậy, cướp đi đứa con trai duy nhất của tôi.",
+  "heard": "Tại sao ông trời lại bất công như vậy, cướp đi đứa con trai duy nhất của tôi?",
+  "similarity": 1.0
+ },
+ {
+  "spk": "kore",
+  "emo": "happy",
+  "ok": true,
+  "sec": 8.31,
+  "note": "cắt 8.31s/13.02s, nghỉ 180ms",
+  "text": "Em không tin là anh lại nhớ kỷ niệm ngày đầu tiên mình gặp nhau và tặng quà cho em đấy, em cứ tưởng anh quên béng rồi chứ, anh làm em bất ngờ và hạnh phúc quá.",
+  "heard": "Em không tin là anh lại nhớ kỷ niệm ngày đầu tiên mình gặp nhau và tặng quà cho em đấy. Em cứ tưởng anh quen bén rồi chứ. Anh làm em bất ngờ và hạnh phúc quá.",
+  "similarity": 0.987
+ },
+ {
+  "spk": "kore",
+  "emo": "normal",
+  "ok": true,
+  "sec": 7.97,
+  "note": "giữ nguyên",
+  "text": "Bạn ơi, cuối tuần đi cà phê ngắm phố với mình nhé, mình đang dư quá trời chuyện vui muốn kể, gặp là thấy đời đáng yêu liền!",
+  "heard": "Bạn ơi, cuối tuần đi cà phê ngắm phố với mình nhé. Mình đang dư quá trời chuyện vui muốn kể. Gặp là thấy đời đáng yêu liền.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "orus",
+  "emo": "angry",
+  "ok": true,
+  "sec": 9.09,
+  "note": "giữ nguyên",
+  "text": "Thằng kia, mày đâm vào xe tao làm vỡ đèn rồi định bỏ chạy à? Đứng lại ngay cho tao! Mày tưởng đường này là của bố mày hay sao mà đi đứng láo lếu thế hả?",
+  "heard": "Thằng kia, mày đâm vào xe tao làm vỡ đèn rồi định bỏ chạy à? Đứng lại ngay cho tao! Mày tưởng đường này là của bó mày hay sao mà đi đứng láo léo thế hả?",
+  "similarity": 0.973
+ },
+ {
+  "spk": "orus",
+  "emo": "happy",
+  "ok": true,
+  "sec": 8.06,
+  "note": "giữ nguyên",
+  "text": "Bố mẹ ơi con vừa nhận được tháng lương đầu tiên, tối nay con sẽ khao cả nhà một bữa ra trò, con vui quá không biết diễn tả sao luôn!",
+  "heard": "Bố mẹ ơi, con vừa nhận được thắng lương đầu tiên. Tối nay con sẽ khao cả nhà một bữa ra cho. Con vui quá, không biết diễn tả sao luôn.",
+  "similarity": 0.96
+ },
+ {
+  "spk": "orus",
+  "emo": "normal",
+  "ok": true,
+  "sec": 5.73,
+  "note": "giữ nguyên",
+  "text": "Bạn thân gì mà gặp người yêu mới là quên hết bạn bè, mày có biết tao buồn vì mày thế nào không?",
+  "heard": "Bạn thân gì mà gặp người yêu mới là quên hết bạn bè. Mày có biết tao buồn vì mày thế nào không?",
+  "similarity": 1.0
+ },
+ {
+  "spk": "aoede",
+  "emo": "sad",
+  "ok": true,
+  "sec": 8.75,
+  "note": "cắt 8.75s/12.13s, nghỉ 340ms",
+  "text": "Mình nói thật, bạn cứ đi trễ rồi cười trừ, nhưng mỗi lần là cả nhóm phải chờ, kế hoạch vỡ hết.",
+  "heard": "Mình nói thật, bạn cứ đi trễ rồi cười trừ, nhưng mỗi lần là cả nhóm phải chờ, kế hoạch vỡ hết.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "aoede",
+  "emo": "happy",
+  "ok": true,
+  "sec": 7.1,
+  "note": "giữ nguyên",
+  "text": "Bất ngờ chưa, tao vừa tìm thấy tờ tiền kẹp trong cuốn sách cũ, tự nhiên có tiền đi ăn vặt, hên quá xá là hên!",
+  "heard": "Bất ngờ chưa? Tao vừa tìm thấy tờ tiền kẹp trong cuốn sách cũ. Tự nhiên có tiền đi ăn vặt. Hên quá xá là hên.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "aoede",
+  "emo": "normal",
+  "ok": true,
+  "sec": 8.9,
+  "note": "giữ nguyên",
+  "text": "Mình nói thật, bạn cứ đi trễ rồi cười trừ, nhưng mỗi lần là cả nhóm phải chờ, kế hoạch vỡ hết, bạn có thể tôn trọng tập thể một lần được không?",
+  "heard": "Mình nói thật, bạn cứ đi trễ rồi cười trừ, nhưng mỗi lần là cả nhóm phải chờ, kế hoạch vỡ hết. Bạn có thể tôn trọng tập thể một lần được không?",
+  "similarity": 1.0
+ },
+ {
+  "spk": "charon",
+  "emo": "angry",
+  "ok": true,
+  "sec": 9.89,
+  "note": "giữ nguyên",
+  "text": "Xuống xe ngay, đừng có ngồi đó mà thi gan, tông vào đuôi xe người ta móp méo thế này mà định rồ ga bỏ chạy à, người dân ở đây tóm được là anh no đòn đấy!",
+  "heard": "Xuống xe ngay! Đừng có ngồi đó mà thi gan! Tông vào đuôi xe người ta móp méo thế này mà định rô gá bỏ chạy à? Người dân ở đây tóm được là anh nó đòn đấy!",
+  "similarity": 0.973
+ },
+ {
+  "spk": "charon",
+  "emo": "sad",
+  "ok": true,
+  "sec": 9.21,
+  "note": "cắt 9.21s/15.26s, nghỉ 660ms",
+  "text": "Mẹ xin lỗi vì không thể giữ cho con một mái ấm trọn vẹn, nhìn con ngây thơ hỏi bố đâu mà tim mẹ vỡ nát.",
+  "heard": "Mẹ xin lỗi vì không thể giữ cho con một mái ấm trọn vẹn. Nhìn con ngây thơ hỏi bố đâu mà tim mẹ vỡ nát.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "charon",
+  "emo": "happy",
+  "ok": true,
+  "sec": 9.92,
+  "note": "giữ nguyên",
+  "text": "Trời đất ơi lâu lắm rồi hội chị em mình mới tụ tập đông đủ thế này, hôm nay phải nói chuyện cho đã cái miệng và ăn uống no say quên lối về mới chịu nha các bà!",
+  "heard": "Trời đất ơi, lâu lắm rồi hội chị em mình mới tụ tập đông đủ thế này. Hôm nay phải nói chuyện cho đã cái miệng và ăn uống no say quên lối về mới chịu nha các bà.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "charon",
+  "emo": "normal",
+  "ok": true,
+  "sec": 5.11,
+  "note": "cắt 5.11s/15.49s, nghỉ 460ms",
+  "text": "Mình ơi, sáng nay thức dậy thấy trời nắng đẹp, anh bỗng thấy đời đáng yêu ghê.",
+  "heard": "Mình ơi, sáng nay thức dậy thấy trời nắng đẹp, anh bỗng thấy đời đáng yêu ghê.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "autonoe",
+  "emo": "angry",
+  "ok": true,
+  "sec": 9.27,
+  "note": "cắt 9.27s/12.18s, nghỉ 520ms",
+  "text": "Chú thím sống sao cho phải đạo làm người một chút đi, đất đai hương hỏa ông bà để lại mà chú thím dám tranh giành từng tấc một với anh em ruột thịt à.",
+  "heard": "Chú thím sống sao cho phải đạo làm người một chút đi. Đất đài hương hỏa ông bà để lại mà chú thím dám tranh giành tứng tắc một với anh em ruột thịt à?",
+  "similarity": 0.974
+ },
+ {
+  "spk": "autonoe",
+  "emo": "normal",
+  "ok": true,
+  "sec": 7.61,
+  "note": "cắt 7.61s/11.88s, nghỉ 440ms",
+  "text": "Bố ơi, bố đừng bỏ mẹ con con đi mà, con hứa sẽ ngoan, sẽ học giỏi, bố tỉnh lại đi.",
+  "heard": "Bố ơi, bố đừng bỏ mẹ con con đi mà. Con hứa sẽ ngoan, sẽ học giỏi. Bố tỉnh lại đi.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "callirrhoe",
+  "emo": "angry",
+  "ok": true,
+  "sec": 8.28,
+  "note": "cắt 8.28s/13.35s, nghỉ 280ms",
+  "text": "Tao thách mày dám bước qua cái vạch này đấy, mày mà bước qua là tao không nể tình anh em nghĩa khí gì nữa đâu, tao sẽ cho mày biết thế nào là lễ độ.",
+  "heard": "Tao thách mày dám bước qua cái vạch này đấy. Mày mà bước qua là tao không nể tình anh em nghĩa khí gì nữa đâu. Tao sẽ cho mày biết thế nào là lễ độ.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "callirrhoe",
+  "emo": "happy",
+  "ok": true,
+  "sec": 4.43,
+  "note": "cắt 4.43s/12.61s, nghỉ 180ms",
+  "text": "Trời ơi nhìn kìa, con trai mình chập chững biết đi những bước đầu tiên rồi.",
+  "heard": "Trời ơi, nhìn kìa, con trai mình chập chững biết đi những bước đầu tiên rồi.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "algieba",
+  "emo": "angry",
+  "ok": true,
+  "sec": 8.25,
+  "note": "giữ nguyên",
+  "text": "Tao nói lần cuối, mày đừng đem chuyện riêng của tao đi kể để mua vui, mày làm vậy là phản bội, nếu còn tái diễn thì khỏi nhìn mặt nhau nữa!",
+  "heard": "Tao nói lần cuối, mày đừng đem chuyện riêng của tao đi kể để mua vui. Mày làm vậy là phan bội. Nếu còn tái diễn thì khôi nhìn mặt nhau nữa.",
+  "similarity": 0.981
+ },
+ {
+  "spk": "algieba",
+  "emo": "sad",
+  "ok": true,
+  "sec": 5.13,
+  "note": "cắt 5.13s/14.21s, nghỉ 640ms",
+  "text": "Bà ngoại mất rồi, thế giới của con như sụp đổ.",
+  "heard": "Bà ngoại mất rồi, thế giới của con như sụp đổ.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "algieba",
+  "emo": "normal",
+  "ok": true,
+  "sec": 7.02,
+  "note": "cắt 7.02s/14.73s, nghỉ 160ms",
+  "text": "Tao ơi, hôm nay tao tự đứng lên xin lỗi và làm hòa với một người bạn cũ, và tụi tao nói chuyện lại được rồi!",
+  "heard": "Tao ơi, hôm nay tao tự đứng lên xin lỗi và làm hòa với một người bạn cũ và tụi tao nói chuyện lại được rồi.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "umbriel",
+  "emo": "angry",
+  "ok": true,
+  "sec": 9.6,
+  "note": "giữ nguyên",
+  "text": "Mày chạy xe ôm mà đi đường tắt vào ngõ cụt rồi bắt tao trả thêm tiền à, mày định giở trò trấn lột giữa ban ngày ban mặt thế này à, tao la lên cho dân ra bắt bây giờ!",
+  "heard": "Mày chạy xe ôm mà đi đường tắt vào ngõ cột rồi bắt tao trả thêm tiền à ? Mày định dở cho trấn lột giữa ban ngày ban mặt thế này à ? Tao la lên cho dân ra bắt bây giờ !",
+  "similarity": 0.955
+ },
+ {
+  "spk": "umbriel",
+  "emo": "happy",
+  "ok": true,
+  "sec": 7.57,
+  "note": "giữ nguyên",
+  "text": "Chị ơi, cảm ơn chị đã đứng ra bảo vệ ý tưởng của em trong cuộc họp, em cảm động và hạnh phúc, em sẽ cố gắng hơn nữa!",
+  "heard": "Chị ơi, cảm ơn chị đã đứng ra bảo vệ ý tưởng của em trong cuộc họp. Em cảm động và hạnh phúc. Em sẽ cố gắng hơn nữa.",
+  "similarity": 1.0
+ },
+ {
+  "spk": "umbriel",
+  "emo": "normal",
+  "ok": true,
+  "sec": 9.48,
+  "note": "giữ nguyên",
+  "text": "Bà đừng có xen vào chuyện vợ chồng tôi nữa được không, tôi đã nhịn bà đủ rồi, bà là mẹ chồng chứ bà không phải là người có quyền quyết định mọi thứ trong gia đình tôi!",
+  "heard": "Bà đừng có sen vào chuyện vợ chồng tôi nữa được không? Tôi đã nhịn bà đủ rồi. Bà là mẹ chồng chứ bà không phải là người có quyền quyết định mọi thứ trong gia đình tôi.",
+  "similarity": 0.992
+ },
+ {
+  "spk": "leda",
+  "emo": "sad",
+  "sec": 12.19,
+  "note": "giữ nguyên 12.2s",
+  "text": "Bác sĩ lắc đầu rồi, họ bảo chuẩn bị tinh thần lo hậu sự đi, nhưng con tôi còn nhỏ quá, tôi làm sao nỡ bỏ nó lại bơ vơ giữa cuộc đời đầy cạm bẫy này hả trời.",
+  "heard": "Bác sĩ lắc đầu rồi. Họ bảo chuẩn bị tinh thần lau hậu sự đi. Nhưng con tôi còn nhỏ quá. Tôi làm sao nữa bỏ nó lại bơ vơ giữa cuộc đời đầy cạm bẫy này hả trời?",
+  "similarity": 0.974,
+  "ok": true
+ },
+ {
+  "spk": "fenrir",
+  "emo": "normal",
+  "sec": 11.74,
+  "note": "giữ nguyên 11.7s",
+  "text": "Bữa cơm chiều nay vắng bóng con, bát đũa vẫn còn đây mà người đâu mất rồi, tai nạn giao thông tàn khốc đã cướp mất đứa con ngoan hiền duy nhất của mẹ mãi mãi.",
+  "heard": "Bữa cơm chiều nay vắng bóng con, bát đũa vẫn còn đây mà người đâu mất rồi. Tài nạn giao thông tàn khốc đã cướp mất đứa con ngoan hiền duy nhật của mẹ mãi mãi.",
+  "similarity": 0.983,
+  "ok": true
+ },
+ {
+  "spk": "enceladus",
+  "emo": "sad",
+  "sec": 12.71,
+  "note": "giữ nguyên 12.7s",
+  "text": "Tao đi qua chỗ tụi mình từng ngồi, ghế vẫn đó, người không còn, tao mới hiểu mất mát không phải là thiếu, mà là trống rỗng không bù nổi.",
+  "heard": "Ta đi qua chỗ tụi mình từng ngồi, ghế vẫn đó, người không còn. Ta mới hiểu mất mát không phải là thiếu, mà là chống sống không bù nổi.",
+  "similarity": 0.95,
+  "ok": true
+ },
+ {
+  "spk": "orus",
+  "emo": "sad",
+  "sec": 11.54,
+  "note": "giữ nguyên 11.5s",
+  "text": "Chị ơi, chị tỉnh dậy đi, chị đừng bỏ em một mình trên đời này, chúng ta đã hứa sẽ cùng nhau chăm sóc bố mẹ mà, sao chị nỡ đi trước bỏ lại em bơ vơ thế này.",
+  "heard": "Chị ơi, chị tỉnh dậy đi. Chị đừng bỏ em một mình trên đời này. Chúng ta đã hứa sẽ cùng nhau chăm sóc bố mẹ mà. Sao chị nỡ đi trước bỏ lại em bơ vơ thế này?",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "spk": "autonoe",
+  "emo": "sad",
+  "sec": 12.25,
+  "note": "giữ nguyên 12.3s",
+  "text": "Bố ơi, bố đừng bỏ mẹ con con đi mà, con hứa sẽ ngoan, sẽ học giỏi, bố tỉnh lại đi, sao bố nằm im lạnh ngắt thế này, con sợ lắm bố ơi!",
+  "heard": "Bố ơi, bố đừng bỏ mẹ con đi đi mà. Con hứa sẽ ngoan, sẽ học giỏi. Bố tỉnh lại đi. Sao bố nằm im lạnh ngắt thế này? Con sợ lắm bố ơi.",
+  "similarity": 0.973,
+  "ok": true
+ },
+ {
+  "spk": "callirrhoe",
+  "emo": "sad",
+  "sec": 13.03,
+  "note": "giữ nguyên 13.0s",
+  "text": "Khoảnh khắc bác sĩ lắc đầu bước ra khỏi phòng cấp cứu, bầu trời trong tôi sụp đổ hoàn toàn, tiếng khóc nghẹn ngào chôn chặt nơi cổ họng không thể bật ra thành tiếng.",
+  "heard": "Khoảnh khắc bác sĩ lắc đầu bước ra khỏi phòng cấp cứu, bầu trời trong tôi sụp đổ hoàn toàn, tiếng khóc nghẹn ngào trôn chặt nơi cổ họng không thể bật ra thành tiếng.",
+  "similarity": 0.984,
+  "ok": true
+ },
+ {
+  "spk": "callirrhoe",
+  "emo": "normal",
+  "sec": 10.77,
+  "note": "giữ nguyên 10.8s",
+  "text": "Áp lực công việc khiến tôi kiệt sức, muốn buông xuôi tất cả nhưng không dám, vì đằng sau lưng còn vợ dại con thơ, còn bố mẹ già yếu bệnh tật đang chờ từng đồng lương ít ỏi này.",
+  "heard": "Áp lực công việc khiến tôi kiệt sức, muốn buông xuôi tất cả nhưng không dám, vì đằng sau lưng còn vợ dại con thơ, còn bố mẹ già yếu bệnh tật đang chờ từng đồng lương ít ỏi này.",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "spk": "umbriel",
+  "emo": "sad",
+  "sec": 13.76,
+  "note": "giữ nguyên 13.8s",
+  "text": "Tôi là đứa trẻ mồ côi tội nghiệp bị dòng đời xô đẩy, nhìn người ta có mẹ có cha vỗ về mà lòng tôi quặn thắt, tủi hờn cho số kiếp bọt bèo.",
+  "heard": "Tôi là đứa trẻ mổ côi tội nghiệp bị dòng đời xô đẩy. Nhìn người ta có mẹ, có cha vỗ vẻ mà lòng tôi quạn thắt. Tuổi hờn cho số kiếp bọt bèo.",
+  "similarity": 0.956,
+  "ok": true
+ },
+ {
+  "spk": "autonoe",
+  "emo": "happy",
+  "sec": 9.83,
+  "note": "câu thay thế 9.8s",
+  "text": "Em đi làm thêm tối muộn, về phòng trọ lạnh, nghe tiếng xe ngoài đường, bỗng thấy đời mình mong manh, như ai cũng có nơi về còn em thì không.",
+  "heard": "Em đi làm thêm tối muộn, về phòng trọ lạnh, nghe tiếng xe ngoài đường, bỗng thấy đời mình mong manh, như ai cũng có nơi về, còn em thì không.",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "spk": "algieba",
+  "emo": "happy",
+  "sec": 8.29,
+  "note": "câu thay thế 8.3s",
+  "text": "Em ghét cảm giác phải tỏ ra ổn trước mọi người, trong khi bên trong em rạn vỡ, chỉ muốn được ai đó hiểu mà không cần giải thích.",
+  "heard": "Em ghét cảm giác phải tỏ ra ổn trước mọi người, trong khi bên trong em dạn vỡ, chỉ muốn được ai đó hiểu mà không cần giải thích.",
+  "similarity": 0.99,
+  "ok": true
+ },
+ {
+  "spk": "aoede",
+  "emo": "angry",
+  "sec": 5.36,
+  "note": "câu thay thế 5.4s",
+  "text": "Số liệu doanh thu tháng này đã bao gồm các đơn hàng chưa thanh toán hay chỉ tính các đơn hàng đã hoàn tất?",
+  "heard": "Số liệu doanh thu tháng này đã bao gồm các đơn hàng chưa thanh toán hay chỉ tính các đơn hàng đã hoàn tất.",
+  "similarity": 1.0,
+  "ok": true
+ }
+]

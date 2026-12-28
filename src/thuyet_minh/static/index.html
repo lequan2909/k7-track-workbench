@@ -1,0 +1,3428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thuyết Minh - Nuvio Dub Manager</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    header {
+      background: #0b1120; border-bottom: 1px solid var(--border);
+      padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px;
+    }
+    .brand { font-size: 1.15rem; font-weight: 700; color: var(--accent); }
+    .addon-pill {
+      background: #172554; border: 1px solid #1d4ed8; padding: 6px 12px;
+      border-radius: 999px; font-size: 0.85rem; color: #bfdbfe;
+    }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 20px; background: #131c31; border-bottom: 1px solid var(--border); }
+    nav button {
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    nav button.active { background: var(--accent); color: #082f49; border-color: var(--accent); }
+    main { max-width: 1120px; margin: 20px auto; padding: 0 16px 40px; }
+    .tab { display: none; }
+    .tab.active { display: block; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-bottom: 16px;
+    }
+    h2, h3 { margin-top: 0; }
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin: 10px 0 4px; }
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: #0f172a; color: var(--text); font-size: 0.95rem;
+    }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .btn {
+      background: var(--accent); color: #082f49; border: none; padding: 9px 15px;
+      border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px;
+    }
+    .btn.secondary { background: #334155; color: var(--text); }
+    .btn.green { background: var(--accent-2); color: #052e16; }
+    .btn.danger { background: var(--danger); color: #fff; }
+    .grid-movies { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+    .movie-card {
+      background: #0f172a; border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; cursor: pointer; transition: border-color 0.15s;
+    }
+    .movie-card:hover { border-color: var(--accent); }
+    .movie-card img { width: 100%; height: 215px; object-fit: cover; background: #1e293b; display: block; }
+    .movie-card .title { padding: 8px; font-size: 0.85rem; font-weight: 600; }
+    .list-item {
+      border: 1px solid var(--border); background: #0f172a; border-radius: 8px;
+      padding: 10px 12px; margin-top: 8px; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .list-item.selected { border-color: var(--accent); background: #0c243c; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem;
+      background: #334155; color: #e2e8f0; margin-right: 6px;
+    }
+    .logs {
+      background: #020617; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; font-family: monospace; font-size: 0.82rem; max-height: 220px;
+      overflow-y: auto; white-space: pre-wrap; color: #cbd5e1;
+    }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    .bank-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-top: 10px; }
+    .bank-card { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+    .bank-card audio { width: 100%; height: 30px; margin-top: 4px; }
+    .emo-label { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+    .cast-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .cast-table td, .cast-table th { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: top; }
+    .cast-table select { min-width: 180px; }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .story-table { min-width: 980px; }
+    .story-table input, .story-table select, .story-table textarea { font-size: 0.85rem; padding: 6px 8px; }
+    .story-table select { min-width: 110px; }
+    .story-table textarea { min-width: 260px; resize: vertical; }
+    .story-table .btn { margin-top: 0; padding: 6px 9px; }
+    .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn.secondary.on { background: var(--accent); color: #082f49; }
+    .btn:disabled { opacity: 0.5; cursor: progress; }
+    a.btn { display: inline-block; text-decoration: none; }
+    .st-ok { background: #14532d; color: #86efac; }
+    .st-todo { background: #7c2d12; color: #fed7aa; }
+    .list-item > div, .job-head > div { min-width: 0; overflow-wrap: anywhere; }
+    .logs { overflow-wrap: anywhere; }
+    #offlineBar { background: #7f1d1d; color: #fecaca; padding: 6px 16px; text-align: center; font-size: 0.88rem; }
+    .secret-ctl { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .secret-ctl button { background: none; border: 1px solid var(--border); color: var(--muted); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+    .secret-ctl label { display: inline-flex; gap: 4px; align-items: center; margin: 0; }
+    @media (max-width: 600px) {
+      header { padding: 8px 16px; gap: 4px; }
+      .brand { font-size: 1rem; }
+      .addon-pill { font-size: 0.75rem; padding: 4px 10px; overflow-wrap: anywhere; }
+      nav { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: 8px 16px; -webkit-overflow-scrolling: touch; }
+      nav button { flex: 0 0 auto; padding: 7px 10px; }
+      main { margin-top: 12px; }
+      .cast-table select { min-width: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">🎙️ Thuyết Minh - Nuvio Dub Manager</div>
+    <div class="addon-pill">Addon Nuvio TV: <strong id="manifestUrl">...</strong></div>
+  </header>
+  <div id="offlineBar" hidden>Mất kết nối server, đang thử lại...</div>
+
+  <nav>
+    <button class="active" data-tab="create" onclick="switchTab('create', this)">1. Chọn phim &amp; Tạo thuyết minh</button>
+    <button data-tab="jobs" onclick="switchTab('jobs', this)">2. Tiến trình Colab (<span id="jobCount">0</span>)</button>
+    <button data-tab="library" onclick="switchTab('library', this)">3. Kho phim (<span id="libCount">0</span>)</button>
+    <button data-tab="voices" onclick="switchTab('voices', this)">4. Giọng mẫu</button>
+    <button data-tab="settings" onclick="switchTab('settings', this)">5. Cài đặt hệ thống</button>
+    <button data-tab="nuvio" onclick="switchTab('nuvio', this)">6. Mặc định Nuvio TV</button>
+    <button data-tab="cast" onclick="switchTab('cast', this)">7. Phân vai thủ công</button>
+    <button data-tab="story" onclick="switchTab('story', this)">8. Phòng thu truyện</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: CREATE -->
+    <section id="tab-create" class="tab active">
+      <div class="card">
+        <h3>Bước 1: Tìm phim từ AIOMetadata</h3>
+        <div class="row">
+          <div>
+            <label>Loại phim</label>
+            <select id="searchType">
+              <option value="movie">Phim lẻ (Movie)</option>
+              <option value="series">Phim bộ / Anime (Series)</option>
+            </select>
+          </div>
+          <div>
+            <label>Tên phim hoặc mã IMDb (tt...)</label>
+            <input id="searchQuery" type="text" onkeydown="if (event.key === 'Enter') searchCatalog()" placeholder="Ví dụ: Inception hoặc tt1375666" />
+          </div>
+        </div>
+        <button class="btn" onclick="searchCatalog()">Tìm phim</button>
+        <button class="btn secondary" onclick="openById()">Mở thẳng theo ID</button>
+        <div id="catalogResults" class="grid-movies"></div>
+      </div>
+
+      <div id="detailPanel" class="card" style="display:none;">
+        <h3 id="selectedTitle">Chi tiết phim</h3>
+        <div id="episodePicker" style="display:none; margin-bottom:12px;">
+          <label>Chọn tập phim</label>
+          <select id="episodeSelect" onchange="onEpisodeChange()"></select>
+          <div style="margin-top:12px; padding:10px; border:1px solid var(--border); border-radius:8px;">
+            <h4 style="margin:0 0 8px;">🎬 Tự động nhiều tập</h4>
+            <div class="row">
+              <div><label>Từ tập</label><select id="batchFrom" onchange="updateBatchSummary()"></select></div>
+              <div><label>Đến tập</label><select id="batchTo" onchange="updateBatchSummary()"></select></div>
+            </div>
+            <div id="batchSummary" class="muted" style="margin:8px 0;"></div>
+            <button class="btn" onclick="submitSeriesBatch(this)">Chạy tự động</button>
+            <div id="batchResult" style="margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <button class="btn" onclick="loadStreamsAndSubs()">📡 Lấy nguồn TorBox &amp; Soi âm thanh</button>
+
+        <div style="margin-top:14px;">
+          <h4>Nguồn Video (TorBox / AIOStreams)</h4>
+          <div id="streamList" class="muted">Chưa tải danh sách nguồn.</div>
+          
+          <div id="trackSection" style="display:none; margin-top:16px;">
+            <div class="row">
+              <div>
+                <label>Track âm thanh nền trong phim (gốc)</label>
+                <select id="trackSelect" onchange="onTrackSelectChange()"></select>
+                <div id="audioTrackNotice" style="margin-top:6px; font-size:13px;"></div>
+              </div>
+              <div>
+                <label>Định dạng âm thanh đầu ra (TV &amp; Soundbar)</label>
+                <select id="audioOutputFormat" onchange="onOutputFormatChange()">
+                  <option value="eac3_51" selected>EAC3 5.1 (Dolby Digital Plus - 6 kênh vòm rạp chiếu phim)</option>
+                  <option value="aac_20">AAC 2.0 (Stereo - 2 kênh truyền thống)</option>
+                </select>
+                <div id="audioOutputNotice" style="margin-top:6px; font-size:13px;" class="muted">
+                  Giữ nguyên hiệu ứng 5 kênh vệ tinh của phim, giọng thuyết minh ở loa trung tâm (Center).
+                </div>
+              </div>
+              <div>
+                <label>Âm lượng tiếng thoại gốc khi thuyết minh nói</label>
+                <select id="origAudioVolume">
+                  <option value="40" selected>🔉 Giữ 40% (-8dB: Chuẩn lồng tiếng điện ảnh)</option>
+                  <option value="25">🔈 Giữ 25% (Thuyết minh to rõ, tiếng gốc nhỏ nhẹ)</option>
+                  <option value="50">🔊 Giữ 50% (Tiếng gốc rõ hơn)</option>
+                  <option value="15">🔇 Giữ 15% (Hạ sâu tiếng gốc)</option>
+                </select>
+              </div>
+              <div>
+                <label>Chế độ giọng lồng tiếng</label>
+                <div style="background:#0f172a; border:1px solid var(--border); padding:9px 12px; border-radius:8px; font-weight:600; color:#38bdf8;">
+                  🎬 Đa nhân vật Gemini Voice Director
+                </div>
+              </div>
+            </div>
+
+            <!-- Hộp Zero-Click Subtitle thông minh -->
+            <div style="background:rgba(15, 23, 42, 0.6); border:1px dashed #334155; border-radius:10px; padding:14px; margin-top:16px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:18px;">✨</span>
+                <strong>Tự động hóa Phụ đề (Zero-Click Subtitle):</strong>
+              </div>
+              <div class="muted" style="margin-top:6px; font-size:13px;">
+                Tiến trình tự động bóc tách bộ 3 phụ đề chuẩn (Tiếng Việt, Tiếng Anh, Khiếm thính SDH) từ phim hoặc SubMaker. Gemini Voice Director sẽ tự động đối chiếu, dịch nghĩa và gán nhân vật theo ngữ cảnh cảm xúc mà bạn không cần phải thao tác thủ công.
+              </div>
+              <div id="embedSubNotice" style="display:none; margin-top:8px; color:#4ade80; font-size:13px; font-weight:500;"></div>
+            </div>
+
+            <!-- Chọn mô hình AI -->
+            <div style="margin-top:14px;">
+              <label style="font-weight:600; display:flex; align-items:center; gap:6px;">
+                <span>🎙️</span> <span>Mô hình giọng nói AI:</span>
+              </label>
+              <select id="jobWorkerVersion" onchange="onNarrationModeChange()" style="width:100%; padding:10px; border-radius:8px; background:#0f172a; color:#f8fafc; border:1px solid #334155; margin-top:6px;">
+                <option value="v8_vieneu" selected>VieNeu-TTS v3 Turbo 48kHz (Cảm xúc tự nhiên, Song ngữ Anh-Việt, Chuẩn phòng thu)</option>
+                <option value="v8_dynamic">VieNeu-TTS Dynamic Reference 48kHz (12 Diễn viên, 4 Cảm xúc đa dạng)</option>
+                <option value="v9_omnivoice">OmniVoice v9 24kHz (Qwen3 Diffusion, Đa sắc thái cảm xúc, Siêu tốc)</option>
+              </select>
+            </div>
+
+            <!-- Chế độ thuyết minh -->
+            <div id="narrationBox" style="margin-top:14px;">
+              <label style="font-weight:600; display:flex; align-items:center; gap:6px;">
+                <span>🗣️</span> <span>Chế độ đọc:</span>
+              </label>
+              <select id="narrationMode" onchange="onNarrationModeChange()" style="width:100%; padding:10px; border-radius:8px; background:#0f172a; color:#f8fafc; border:1px solid #334155; margin-top:6px;">
+                <option value="dual" selected>Thuyết minh 2 giọng (1 nam, 1 nữ theo người nói)</option>
+                <option value="single">Thuyết minh 1 giọng</option>
+                <option value="cast">Lồng tiếng đa vai (mỗi nhân vật 1 giọng)</option>
+              </select>
+              <div id="narratorDualRow" style="display:flex; gap:8px; margin-top:8px;">
+                <select id="narratorMale" title="Giọng nam" style="width:100%; padding:10px; border-radius:8px; background:#0f172a; color:#f8fafc; border:1px solid #334155; margin-top:6px; flex:1;"></select>
+                <select id="narratorFemale" title="Giọng nữ" style="width:100%; padding:10px; border-radius:8px; background:#0f172a; color:#f8fafc; border:1px solid #334155; margin-top:6px; flex:1;"></select>
+              </div>
+              <div id="narratorSingleRow" style="display:none; margin-top:8px;">
+                <select id="narratorSingle" title="Giọng thuyết minh" style="width:100%; padding:10px; border-radius:8px; background:#0f172a; color:#f8fafc; border:1px solid #334155; margin-top:6px;"></select>
+              </div>
+            </div>
+
+            <!-- Các input ẩn để tương thích API -->
+            <input type="hidden" id="multiVoiceMode" value="presets" />
+            <input type="hidden" id="subModeSelect" value="auto" />
+            <input type="hidden" id="jobPipeline" value="auto" />
+            <input type="hidden" id="jobVoiceSelect" value="" />
+            <input type="hidden" id="embedSubSelect" value="" />
+            <input type="checkbox" id="chkTranslate" style="display:none;" />
+            <input type="checkbox" id="chkSync" checked style="display:none;" />
+            <input type="checkbox" id="chkVocalSep" style="display:none;" />
+
+            <button class="btn green" style="width:100%; margin-top:18px; padding:12px; font-size:16px; font-weight:bold;" onclick="submitJob(this)">
+              🚀 Bắt đầu tạo Thuyết Minh (Neural Dubbing &amp; 5.1 Mix)
+            </button>
+            <button class="btn secondary" style="width:100%; margin-top:8px;" onclick="openManualCast()">
+              🎭 Phân vai thủ công (gán giọng từng nhân vật theo SDH)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: JOBS -->
+    <section id="tab-jobs" class="tab">
+      <div class="card">
+        <h3>Tiến trình đang chạy &amp; lịch sử</h3>
+        <div id="jobsList" class="muted">Chưa có job nào.</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIBRARY -->
+    <section id="tab-library" class="tab">
+      <div class="card">
+        <h3>Kho phim đã thuyết minh (Phát trực tiếp trên Nuvio TV)</h3>
+        <div id="libraryList" class="muted">Kho phim hiện đang trống.</div>
+      </div>
+    </section>
+
+    <!-- TAB 4: VOICES -->
+    <section id="tab-voices" class="tab">
+      <div class="card">
+        <h3 style="margin:0;">Giọng của tôi</h3>
+        <div class="muted">Giọng bạn nhân bản hoặc tạo từ mô tả. Dùng được ở mọi danh sách chọn giọng (tab 1, 6, 7, 8).</div>
+        <div id="myVoicesList" class="bank-grid"><div class="muted">Đang tải...</div></div>
+      </div>
+
+      <div class="card" id="dsCard">
+        <h3 style="margin:0;">Tạo giọng từ mô tả (Voice Design)</h3>
+        <div class="muted">OmniVoice tạo giọng mới theo giới tính, tuổi, cao độ. Mỗi lần tạo ra một giọng ngẫu nhiên khác nhau, nên hãy tạo vài ứng viên rồi giữ giọng ưng ý nhất.</div>
+        <div class="row">
+          <div><label>Số giọng muốn tạo (1-6)</label><input id="dsCount" type="number" min="1" max="6" value="1" oninput="dsSetCount()" /></div>
+          <div>
+            <label>Cách điền</label>
+            <div id="dsModes" class="seg">
+              <button class="btn secondary on" style="margin-top:0;" data-mode="manual" onclick="dsSetMode('manual')">✍️ Thủ công</button>
+              <button class="btn secondary" style="margin-top:0;" data-mode="auto" onclick="dsSetMode('auto')">✨ Auto</button>
+            </div>
+          </div>
+        </div>
+        <div id="dsAuto" style="display:none;">
+          <label>Mô tả các nhân vật (cách nhau bằng dấu ;)</label>
+          <textarea id="dsDesc" rows="3" placeholder="Ví dụ: nhân vật Bạch Tuyết; nhân vật hoàng tử đẹp trai"></textarea>
+          <button class="btn" onclick="dsPolish(this)">✨ Gemini đánh bóng</button>
+          <div class="muted">Gemini chọn thông số hợp lệ cho từng giọng và điền vào các hàng bên dưới, bạn vẫn sửa được.</div>
+        </div>
+        <div id="dsRowsWrap" oninput="dsRowInput(event)" onchange="dsRowInput(event)"></div>
+        <div class="row">
+          <div><label>Số ứng viên mỗi giọng (1-4)</label><input id="dsCands" type="number" min="1" max="4" value="2" /></div>
+        </div>
+        <label>Câu mẫu để nghe thử (tối đa 300 ký tự, cũng là lời của clip mẫu khi giữ giọng)</label>
+        <textarea id="dsText" rows="2" maxlength="300">Hôm nay trời trong xanh, gió thổi nhẹ. Chúng ta cùng nhau đi dạo một vòng quanh hồ nhé, rồi về nhà ăn cơm tối.</textarea>
+        <button class="btn green" onclick="dsRun(this)">🚀 Tạo giọng trên Colab</button>
+        <div id="dsStatus" class="muted" style="margin-top:8px;"></div>
+        <div id="dsResults"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0;">Nhân bản giọng từ file âm thanh</h3>
+        <div class="muted">Tải đoạn nói rõ, không nhạc nền (WAV/MP3/M4A/FLAC/OGG, tối đa 30 MB). Mặc định lấy 15 giây đầu (3-20 giây).</div>
+        <div class="row">
+          <div><label>Tên giọng</label><input id="cvName" type="text" maxlength="80" placeholder="Ví dụ: Giọng bà ngoại" /></div>
+          <div><label>Giới tính</label><select id="cvGender"><option value="male">Nam</option><option value="female">Nữ</option></select></div>
+          <div><label>Tuổi</label><select id="cvAge"><option value="child">Trẻ em</option><option value="teen">Thiếu niên</option><option value="adult" selected>Người lớn</option><option value="elder">Người già</option></select></div>
+        </div>
+        <label>File âm thanh</label>
+        <input id="cvFile" type="file" accept=".wav,.mp3,.m4a,.flac,.ogg,audio/*" />
+        <label>Lời nói trong đoạn (tùy chọn, trống thì Colab tự nhận dạng)</label>
+        <input id="cvText" type="text" />
+        <div class="row">
+          <div><label>Bắt đầu (giây, tùy chọn)</label><input id="cvStart" type="number" min="0" step="0.1" /></div>
+          <div><label>Kết thúc (giây, tùy chọn)</label><input id="cvEnd" type="number" min="0" step="0.1" /></div>
+        </div>
+        <button class="btn" onclick="cvClone(this)">🧬 Nhân bản giọng</button>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0;">Kho giọng OmniVoice v9 (clip mẫu đang dùng thật)</h3>
+        <div class="muted">Mỗi giọng có 4 cảm xúc. OmniVoice nhái theo đúng các clip này khi đọc thuyết minh.</div>
+        <div id="bankList" class="bank-grid"><div class="muted">Đang tải...</div></div>
+      </div>
+      <!-- Thư viện giọng mẫu cục bộ (/api/voices): không tab nào dùng nữa, ẩn lại; backend giữ nguyên -->
+      <div hidden>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+          <h3 style="margin:0;">Thư viện giọng mẫu tiếng Việt (Lưu cục bộ)</h3>
+          <button class="btn secondary" style="margin-top:0;" onclick="seedDefaultVoices()">✨ Nạp đủ 25 giọng chuẩn đa nhân vật</button>
+        </div>
+        <div id="voicesList"></div>
+      </div>
+      <div class="row">
+        <div class="card">
+          <h4>Thêm giọng Clone (.wav / .ogg / .mp3 5–15 giây)</h4>
+          <label>Tên giọng</label>
+          <input id="cloneName" type="text" placeholder="Ví dụ: Nữ cao (Mai) hoặc Nữ trầm (Lan)" />
+          <label>Nhóm vai tự động (Ưu tiên dùng file này khi lồng tiếng đa nhân vật)</label>
+          <select id="cloneRoleSelect">
+            <option value="female, young adult, high pitch">Nữ cao / Thanh sáng (Nữ trẻ 1)</option>
+            <option value="female, young adult, moderate pitch">Nữ vừa / Rõ ràng (Nữ chính)</option>
+            <option value="female, young adult, low pitch">Nữ thấp / Trầm ấm (Nữ 2)</option>
+            <option value="female, middle-aged, low pitch">Nữ trung niên (Đằm thắm)</option>
+            <option value="male, young adult, moderate pitch">Nam vừa / Chuẩn rõ (Nam chính)</option>
+            <option value="male, young adult, low pitch">Nam trầm ấm (Nam 2)</option>
+            <option value="male, young adult, very low pitch">Nam rất trầm (Uy nghiêm)</option>
+            <option value="child, high pitch">Trẻ em / Thiếu nhi</option>
+            <option value="">Không gắn nhóm (Chỉ chọn thủ công)</option>
+          </select>
+          <label>Nội dung câu nói mẫu (bỏ trống Colab tự nhận dạng)</label>
+          <input id="cloneRefText" type="text" placeholder="Tùy chọn..." />
+          <label>File âm thanh mẫu</label>
+          <input id="cloneFile" type="file" accept="audio/*" />
+          <button class="btn" onclick="uploadCloneVoice()">Lưu giọng mẫu</button>
+        </div>
+        <div class="card">
+          <h4>Thêm Voice Design (Mô tả bằng thẻ chuẩn OmniVoice)</h4>
+          <label>Tên giọng</label>
+          <input id="designName" type="text" placeholder="Ví dụ: Nam trầm kể chuyện" />
+          <label>Mô tả giọng (chỉ dùng các thẻ hợp lệ cách nhau bằng dấu phẩy)</label>
+          <input id="designInstruct" type="text" value="female, young adult, moderate pitch" />
+          <div class="muted" style="margin-top:4px; font-size:0.78rem;">
+            Thẻ hợp lệ: <code>female, male, child, teenager, young adult, middle-aged, elderly, very low pitch, low pitch, moderate pitch, high pitch, very high pitch, whisper</code>
+          </div>
+          <button class="btn" onclick="saveDesignVoice()">Lưu preset</button>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SETTINGS -->
+    <section id="tab-settings" class="tab">
+      <div class="card">
+        <h3>Cấu hình Addon &amp; API</h3>
+        <label>URL AIOMetadata (manifest.json)</label>
+        <input id="cfgAioMeta" type="text" />
+        <label>URL AIOStreams / TorBox (manifest.json)</label>
+        <input id="cfgAioStreams" type="password" />
+        <label>URL SubMaker (manifest.json)</label>
+        <input id="cfgSubMaker" type="password" />
+        <label>Gemini API Key (dự phòng khi cần dịch sub ngoài)</label>
+        <input id="cfgGeminiKey" type="password" />
+        <label>HuggingFace Token (HF_TOKEN - cần cho G-OmniVoice v9)</label>
+        <input id="cfgHfToken" type="password" placeholder="hf_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" />
+        <div class="row">
+          <div>
+            <label>URL Custom LLM API (OpenAI-compatible)</label>
+            <input id="cfgLlmBaseUrl" type="text" placeholder="https://api.selfh.vip/v1/chat/completions" />
+          </div>
+          <div>
+            <label>Custom LLM API Key</label>
+            <input id="cfgLlmKey" type="password" />
+          </div>
+          <div>
+            <label>Custom LLM Model</label>
+            <input id="cfgLlmModel" type="text" placeholder="gemini-3.8-flash-high" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Ngưỡng chạy trọn gói trên Colab (GB)</label>
+            <input id="cfgColabLimit" type="number" step="1" value="30" />
+          </div>
+          <div>
+            <label>Thư mục Kho phim</label>
+            <input id="cfgLibDir" type="text" />
+          </div>
+          <div>
+            <label>Cổng (Port - cần khởi động lại server)</label>
+            <input id="cfgPort" type="number" step="1" value="8787" />
+          </div>
+          <div>
+            <label>Địa chỉ LAN cố định (để trống để tự nhận)</label>
+            <input id="cfgLanUrl" type="text" placeholder="Ví dụ: http://192.168.1.50:8787" />
+          </div>
+          <div>
+            <label>GPU Colab</label>
+            <select id="cfgColabGpu">
+              <option value="T4">T4 (GPU miễn phí)</option>
+              <option value="CPU">CPU (không dùng GPU, rất chậm)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);">
+          <h4>⚡ Bộ nhớ đệm Cloudflare R2 / S3 (Tải Model Siêu Tốc & Tự Động 100%)</h4>
+          <div class="muted" style="margin-bottom: 10px; font-size: 0.85rem;">
+            Tận dụng 10GB miễn phí của Cloudflare R2 để nạp model lên Colab chỉ trong 5 giây mà không cần đăng nhập Google Drive. Giới hạn tối đa 9GB an toàn.
+          </div>
+          <div class="row">
+            <div>
+              <label>R2 Bucket Name</label>
+              <input id="cfgR2Bucket" type="text" placeholder="thuyet-minh-cache" />
+            </div>
+            <div>
+              <label>R2 S3 Endpoint</label>
+              <input id="cfgR2Endpoint" type="text" placeholder="https://<id>.r2.cloudflarestorage.com" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>R2 Access Key ID</label>
+              <input id="cfgR2AccessKey" type="password" placeholder="Access key tạo từ Cloudflare R2" />
+            </div>
+            <div>
+              <label>R2 Secret Access Key</label>
+              <input id="cfgR2SecretKey" type="password" placeholder="Secret access key tương ứng" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>R2 Public Development URL (Tùy chọn tải trực tiếp không cần key)</label>
+              <input id="cfgR2PublicUrl" type="text" placeholder="https://pub-xxxxxxxx.r2.dev" />
+            </div>
+            <div>
+              <label>Ngưỡng dung lượng an toàn R2 (GB - Tối đa 9GB)</label>
+              <input id="cfgR2MaxSize" type="number" step="0.5" value="9.0" max="9.0" />
+            </div>
+          </div>
+        </div>
+
+        <button class="btn green" style="margin-top: 16px;" onclick="saveConfig(this)">Lưu cấu hình</button>
+      </div>
+
+      <div class="card">
+        <h3>Tài khoản Google Colab (GPU)</h3>
+        <div id="colabAuthStatus" class="muted">Chưa kiểm tra.</div>
+        <div class="muted" style="margin-top:4px;">Dùng khi Colab báo lỗi đăng nhập, hoặc khi tài khoản hết hạn mức GPU (có thể đăng nhập tài khoản Google khác).</div>
+        <div style="margin-top:10px;">
+          <button class="btn" onclick="checkColabAuth(this)">Kiểm tra đăng nhập</button>
+          <button class="btn" onclick="startColabLogin(this)">Đăng nhập lại (xóa đăng nhập cũ)</button>
+        </div>
+        <div id="colabLoginBox" style="display:none; margin-top:12px;">
+          <div class="muted">1. Mở <a id="colabLoginUrl" href="#" target="_blank" rel="noopener noreferrer">link đăng nhập Google</a>, chọn tài khoản và bấm cho phép.<br>2. Google hiện một mã xác thực: sao chép và dán vào ô dưới.</div>
+          <label for="colabCode">Mã xác thực</label>
+          <input id="colabCode" type="text" autocomplete="off" />
+          <button class="btn green" style="margin-top:8px;" onclick="submitColabCode(this)">Xác nhận</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: MẶC ĐỊNH KHI TẠO THUYẾT MINH TỪ NUVIO TV -->
+    <section id="tab-nuvio" class="tab">
+      <div class="card">
+        <h3>Tạo thuyết minh ngay trên Nuvio TV</h3>
+        <div class="muted" style="margin-bottom:12px;">
+          Mở phim bất kỳ trên Nuvio, chọn nguồn <strong>"🎙 Tạo thuyết minh tiếng Việt"</strong>: server tự chọn nguồn TorBox,
+          tự lấy phụ đề và chạy với cài đặt dưới đây. Mở lại trang phim để xem tiến độ, xong sẽ có nguồn <strong>"Thuyết Minh VI"</strong>.
+        </div>
+        <label><input id="nvEnabled" type="checkbox" style="width:auto;" /> Hiện nút "Tạo thuyết minh" trên Nuvio</label>
+        <label>Chế độ đọc</label>
+        <select id="nvNarrationMode" onchange="onNuvioModeChange()">
+          <option value="dual">Thuyết minh 2 giọng (1 nam, 1 nữ theo người nói)</option>
+          <option value="single">Thuyết minh 1 giọng</option>
+          <option value="cast">Lồng tiếng đa vai (mỗi nhân vật 1 giọng)</option>
+        </select>
+        <div id="nvDualRow" class="row">
+          <div><label>Giọng nam</label><select id="nvNarratorMale"></select></div>
+          <div><label>Giọng nữ</label><select id="nvNarratorFemale"></select></div>
+        </div>
+        <div id="nvSingleRow">
+          <label>Giọng thuyết minh</label><select id="nvNarratorSingle"></select>
+        </div>
+        <div class="row">
+          <div>
+            <label>Định dạng âm thanh</label>
+            <select id="nvAudioFormat">
+              <option value="eac3_51">EAC3 5.1 (giữ âm vòm, giọng ở loa trung tâm)</option>
+              <option value="aac_20">AAC 2.0 (Stereo)</option>
+            </select>
+          </div>
+          <div>
+            <label>Âm lượng tiếng gốc khi thuyết minh nói</label>
+            <select id="nvDucking">
+              <option value="0.4">Giữ 40% (chuẩn)</option>
+              <option value="0.25">Giữ 25% (thuyết minh to rõ)</option>
+              <option value="0.5">Giữ 50% (tiếng gốc rõ hơn)</option>
+              <option value="0.15">Giữ 15% (hạ sâu tiếng gốc)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Độ phân giải ưu tiên khi tự chọn nguồn</label>
+            <select id="nvResolution">
+              <option value="2160p">4K (2160p)</option>
+              <option value="1080p">1080p</option>
+              <option value="720p">720p</option>
+            </select>
+          </div>
+          <div>
+            <label>Dung lượng nguồn tối đa (GB)</label>
+            <input id="nvMaxSize" type="number" step="1" min="1" />
+          </div>
+        </div>
+        <button class="btn green" style="margin-top: 16px;" onclick="saveNuvioDefaults(this)">Lưu mặc định Nuvio</button>
+      </div>
+    </section>
+
+    <!-- TAB 7: PHÂN VAI THỦ CÔNG -->
+    <section id="tab-cast" class="tab">
+      <div class="card">
+        <h3 style="margin-top:0;">Phân vai thủ công theo phụ đề SDH</h3>
+        <div class="muted">1. Chọn phim và nguồn TorBox ở tab 1. 2. Lấy danh sách nhân vật từ SDH. 3. Gán giọng cho từng nhân vật. 4. Bấm tạo: phần còn lại (dịch, căn sub, cảm xúc, đọc, hòa âm) chạy tự động.</div>
+        <div id="castTarget" class="list-item" style="margin-top:10px;">Chưa chọn phim.</div>
+        <button class="btn" onclick="loadCastCharacters(this)">Lấy danh sách nhân vật từ SDH</button>
+        <div id="castStatus" class="muted" style="margin-top:8px;"></div>
+        <div id="castTableWrap"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">🧠 Giọng theo bộ phim</h3>
+        <div class="muted">Giọng đã chọn cho từng nhân vật được nhớ theo bộ phim, các tập sau dùng lại. Đổi giọng một nhân vật sẽ tự bật Khóa (máy không bao giờ đổi giọng đã khóa).</div>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <select id="scEngine" style="width:auto; min-width:0;" onchange="scEngineChange(this)" title="Bộ nhớ giọng tách riêng theo engine vì ID giọng khác nhau">
+            <option value="v8" selected>VieNeu v8 (mặc định)</option>
+            <option value="v9">OmniVoice v9</option>
+          </select>
+          <select id="scSeries" style="flex:1; min-width:200px;" onchange="scSeriesChange(this)"></select>
+          <button class="btn secondary" onclick="scRefresh(true)">Làm mới</button>
+        </div>
+        <div id="scStatus" class="muted" style="margin-top:8px;"></div>
+        <div id="scWrap" oninput="scDirty = true" onchange="scDirty = true"></div>
+      </div>
+    </section>
+
+    <!-- TAB 8: PHÒNG THU TRUYỆN -->
+    <section id="tab-story" class="tab">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h3 style="margin:0;">Phòng thu truyện nói</h3>
+          <button class="btn green" style="margin-top:0;" onclick="stNew()">+ Truyện mới</button>
+        </div>
+        <div class="muted">Biến văn bản thành truyện nói nhiều giọng (VieNeu-TTS 48kHz / OmniVoice v9 - Đạo diễn AGY Extended Thinking), xuất MP3/M4B/FLAC và đưa vào Kho phim để nghe trên Nuvio TV.</div>
+        <div id="stList" class="muted">Đang tải...</div>
+      </div>
+
+      <div id="stBusy" class="card" style="display:none; border-color:var(--accent); color:#bae6fd;"></div>
+
+      <div class="card" id="stSourceCard">
+        <h3>1. Nguồn truyện</h3>
+        <div id="stSrcNote" class="muted"></div>
+        <div id="stModes" class="seg" style="margin-top:8px;">
+          <button class="btn secondary" data-mode="compose" onclick="stSetMode('compose')">✍️ Sáng tác bằng Gemini</button>
+          <button class="btn secondary" data-mode="existing" onclick="stSetMode('existing')">📄 Văn bản có sẵn</button>
+          <button class="btn secondary" data-mode="tagged" onclick="stSetMode('tagged')">🏷️ Văn bản gắn thẻ</button>
+          <button class="btn secondary" data-mode="podcast" onclick="stSetMode('podcast')">🎙️ Podcast 2 người dẫn</button>
+          <button class="btn secondary" data-mode="quick" onclick="stSetMode('quick')">⚡ Đọc nhanh</button>
+        </div>
+        <div class="st-panel" data-mode="compose">
+          <div class="muted" style="margin-top:8px;">Gemini viết dàn ý rồi viết từng chương. Văn bản hiện vào ô bên dưới để bạn sửa trước khi phân vai.</div>
+          <label>Ý tưởng / cốt truyện</label>
+          <textarea id="bfPremise" rows="3" placeholder="Ví dụ: Chú mèo nhỏ đi lạc trong chợ Tết và được bạn bè giúp tìm đường về nhà"></textarea>
+          <div class="row">
+            <div><label>Thể loại</label><input id="bfGenre" type="text" placeholder="Cổ tích, phiêu lưu, kinh dị..." /></div>
+            <div>
+              <label>Đối tượng</label>
+              <select id="bfAudience">
+                <option value="thiếu nhi">Thiếu nhi</option>
+                <option value="thiếu niên">Thiếu niên</option>
+                <option value="người lớn" selected>Người lớn</option>
+              </select>
+            </div>
+            <div><label>Độ dài (phút, 1-60)</label><input id="bfMinutes" type="number" min="1" max="60" value="5" /></div>
+            <div><label>Số nhân vật (1-12)</label><input id="bfChars" type="number" min="1" max="12" value="3" /></div>
+            <div><label>Số chương (1-10)</label><input id="bfChapters" type="number" min="1" max="10" value="1" /></div>
+            <div><label>Văn phong</label><input id="bfStyle" type="text" placeholder="Ấm áp, hài hước, kịch tính..." /></div>
+          </div>
+          <label>Bài học / thông điệp (tùy chọn)</label>
+          <input id="bfMoral" type="text" />
+          <button class="btn" onclick="stGenerate()">✍️ Viết truyện</button>
+          <div id="stGenSummary" class="muted" style="margin-top:6px;"></div>
+        </div>
+        <div class="st-panel" data-mode="existing">
+          <div class="muted" style="margin-top:8px;">Dán văn bản vào ô dưới, hoặc tải file TXT, MD, DOCX, EPUB, SRT (tối đa 20 MB). Tiêu đề chương (## ..., Chương 1, Chapter 1...) được tự nhận.</div>
+          <input type="file" accept=".txt,.md,.docx,.epub,.srt" onchange="stExtract(this)" style="margin-top:8px;" />
+          <div id="stExtractInfo" class="muted"></div>
+        </div>
+        <div class="st-panel" data-mode="tagged">
+          <div class="muted" style="margin-top:8px;">Mỗi dòng một câu. Dòng không có thẻ là lời người dẫn truyện. Nhân vật mới tự được thêm vào bảng nhân vật.</div>
+          <pre class="logs" style="max-height:none;">[Lan] Chào anh, hôm nay trời đẹp quá!
+[Minh|vui] Ừ, mình ra bờ hồ đi dạo nhé.
+Bà Tư: Mấy đứa nhỏ về rồi đó hả?
+Chiều hôm ấy, gió thổi nhẹ qua hàng cây.</pre>
+          <div class="muted">Cảm xúc dùng được sau dấu |: <span id="stTagEmos"></span></div>
+        </div>
+        <div class="st-panel" data-mode="podcast">
+          <div class="muted" style="margin-top:8px;">Dán bài viết hoặc tài liệu. Gemini viết kịch bản trò chuyện của 2 người dẫn Minh (nam) và Lan (nữ): mở đầu, thảo luận ý chính, kết.</div>
+          <label>Độ dài podcast (phút)</label>
+          <input id="stPodMin" type="number" min="1" max="60" value="5" style="max-width:160px;" />
+        </div>
+        <div class="st-panel" data-mode="quick">
+          <div class="muted" style="margin-top:8px;">Đọc toàn bộ văn bản bằng 1 giọng người dẫn truyện, không dùng LLM. Nhanh và không tốn hạn mức Gemini.</div>
+        </div>
+        <label>Tên truyện</label>
+        <input id="stTitle" type="text" placeholder="Tên truyện" />
+        <label>Văn bản</label>
+        <textarea id="stText" rows="12" placeholder="Dán văn bản truyện vào đây..."></textarea>
+        <div id="stSrcActions"></div>
+      </div>
+
+      <div id="stScriptingNote" class="card" style="display:none; border-color:var(--accent); color:#bae6fd;"></div>
+
+      <div id="stEditor" style="display:none;">
+       <fieldset id="stEditLock" style="border:0; padding:0; margin:0; min-width:0;">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <h3 style="margin:0;">2. Nhân vật và giọng</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn secondary" style="margin-top:0;" onclick="stAddChar()">+ Thêm nhân vật</button>
+              <button class="btn" style="margin-top:0;" onclick="stSuggest()">🪄 Gợi ý giọng tự động</button>
+              <button class="btn secondary" style="margin-top:0;" onclick="stDesignVoices()" title="Tạo giọng mới từ mô tả cho các nhân vật đã tích chọn (không chọn = tất cả)">🎨 Tạo giọng cho nhân vật</button>
+            </div>
+          </div>
+          <div class="muted">Giọng để "Tự chọn" sẽ được gán khi đọc. Nút ▶ nghe clip mẫu của giọng theo cảm xúc. Tích chọn nhân vật rồi bấm "Tạo giọng cho nhân vật" để tạo giọng mới ở tab 4.</div>
+          <div id="stCharsWrap" oninput="stCharInput(event)" onchange="stCharChange(event)"></div>
+        </div>
+
+        <div class="card">
+          <h3>3. Kịch bản</h3>
+          <div class="row">
+            <div><label>Lọc theo chương</label><select id="stFiltCh" onchange="stPage = 0; stRenderScript()"></select></div>
+            <div><label>Lọc theo người nói</label><select id="stFiltSpk" onchange="stPage = 0; stRenderScript()"></select></div>
+            <div>
+              <label>Làm lại kịch bản từ văn bản gốc</label>
+              <select id="stRescriptMode">
+                <option value="llm">Phân vai bằng Gemini</option>
+                <option value="tagged">Theo thẻ [Tên]</option>
+                <option value="quick">Đọc nhanh 1 giọng</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn secondary" onclick="stAddLine(stCur.story.lines.length - 1)">+ Thêm câu cuối</button>
+          <button class="btn secondary" onclick="stRescript()">↻ Làm lại kịch bản</button>
+          <button class="btn secondary" id="stRereadBtn" onclick="stRereadSelected()" disabled>↻ Đọc lại các câu đã chọn</button>
+          <div id="stScriptInfo" class="muted" style="margin-top:8px;"></div>
+          <div id="stPager" style="margin-top:4px;"></div>
+          <div id="stScriptWrap" oninput="stLineInput(event)"></div>
+          <div id="stPager2"></div>
+        </div>
+
+        <div class="card" oninput="stSettingsInput()" onchange="stSettingsInput()">
+          <h3>4. Tùy chọn đọc</h3>
+          <div class="row">
+            <div>
+              <label>Động cơ đọc (TTS Engine)</label>
+              <select id="stTtsEngine">
+                <option value="vieneu_48k" selected>VieNeu-TTS 48kHz (51 preset chuẩn phòng thu)</option>
+                <option value="omnivoice_v9">OmniVoice v9 24kHz (Qwen3 Diffusion)</option>
+              </select>
+            </div>
+            <div>
+              <label>Cảm xúc khi đọc</label>
+              <select id="stEmoMode">
+                <option value="off">Tắt (đọc trung tính)</option>
+                <option value="light">Nhẹ</option>
+                <option value="full" selected>Đầy đủ</option>
+              </select>
+            </div>
+            <div><label>Tốc độ đọc (0.8-1.3)</label><input id="stSpeed" type="number" min="0.8" max="1.3" step="0.05" value="1" /></div>
+            <div><label>Nghỉ giữa câu (ms)</label><input id="stPauseLine" type="number" min="0" max="5000" step="50" value="350" /></div>
+            <div><label>Nghỉ cuối đoạn (ms)</label><input id="stPausePara" type="number" min="0" max="5000" step="50" value="900" /></div>
+            <div><label>Nghỉ cuối chương (ms)</label><input id="stPauseChap" type="number" min="0" max="5000" step="50" value="2000" /></div>
+          </div>
+          <label>Từ điển phát âm (mỗi dòng: từ = cách đọc; không phân biệt hoa thường, riêng từ viết tắt toàn chữ HOA như AI, NASA chỉ khớp đúng chữ HOA)</label>
+          <textarea id="stPron" rows="4" placeholder="Harry = Ha-ri&#10;NASA = na-sa"></textarea>
+        </div>
+
+        <div class="card" oninput="stSettingsInput()" onchange="stSettingsInput()">
+          <h3>5. Hậu kỳ và xuất bản</h3>
+          <div class="row">
+            <div>
+              <label>Ảnh bìa (JPG/PNG/WEBP, tối đa 10 MB)</label>
+              <img id="stCoverImg" alt="Ảnh bìa" onerror="this.style.display='none'" style="display:none; width:100%; max-width:360px; border-radius:8px; border:1px solid var(--border);" />
+              <div id="stCoverNote" class="muted"></div>
+              <input id="stCoverFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="stUploadCover(this)" />
+            </div>
+            <div>
+              <label>Nhạc nền (MP3/WAV/FLAC/M4A/OGG, tối đa 50 MB)</label>
+              <div id="stBgmNote" class="muted"></div>
+              <input id="stBgmFile" type="file" accept=".mp3,.wav,.flac,.m4a,.ogg,audio/*" onchange="stUploadBgm(this)" />
+              <button id="stBgmDel" class="btn danger" onclick="stDeleteBgm()">Bỏ nhạc nền</button>
+              <label>Âm lượng nhạc nền: <span id="stBgmVolLabel">15%</span></label>
+              <input id="stBgmVol" type="range" min="0" max="0.6" step="0.01" value="0.15" style="width:100%;" />
+            </div>
+            <div>
+              <label>Định dạng xuất</label>
+              <label><input id="stFmt_mp3" type="checkbox" checked style="width:auto;" /> MP3</label>
+              <label><input id="stFmt_m4b" type="checkbox" style="width:auto;" /> M4B (sách nói, có chương)</label>
+              <label><input id="stFmt_flac" type="checkbox" style="width:auto;" /> FLAC (không nén)</label>
+              <label><input id="stPublish" type="checkbox" checked style="width:auto;" /> Đưa vào Kho phim (nghe trên Nuvio TV)</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>6. Lưu và tạo audio</h3>
+          <label>Tên truyện</label>
+          <input id="stEdTitle" type="text" oninput="stTitleEdit()" />
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="btn" onclick="stSave(false)">💾 Lưu</button>
+            <button class="btn green" onclick="stRender(this)">🎧 Tạo audio</button>
+            <label style="margin:10px 0 0;"><input id="stForce" type="checkbox" style="width:auto;" /> Đọc lại tất cả (bỏ clip đã có, dùng khi kho giọng đổi)</label>
+          </div>
+          <div id="stSaveState" class="muted" style="margin-top:6px;"></div>
+          <div class="muted">"Tạo audio" chỉ đọc câu mới hoặc đã sửa; tiến độ hiện ở tab 2.</div>
+          <div id="stJobState" class="muted"></div>
+          <div id="stOutputs" style="margin-top:8px;"></div>
+        </div>
+       </fieldset>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentConfig = {};
+    let selectedMeta = null;
+    let currentTargetId = "";
+    let selectedStream = null;
+    let selectedSub = null;
+    let latestSubCandidates = [];
+    let manualSrtText = "";
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let activeTab = 'create';
+    function switchTab(name, btn) {
+      const tab = document.getElementById('tab-' + name);
+      if (!tab) return;
+      btn = btn || document.querySelector(`nav button[data-tab="${name}"]`);
+      activeTab = name;
+      document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(el => el.classList.remove('active'));
+      tab.classList.add('active');
+      if (btn) { btn.classList.add('active'); btn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+      try { history.replaceState(null, '', '#' + name); } catch (e) { /* chỉ để tải lại trang mở đúng tab */ }
+      if (name === 'cast') scRefresh();
+      if (name === 'story') refreshStoryList();
+      if (name === 'library') refreshLibrary().catch(e => console.warn('Không tải được Kho phim', e));
+    }
+
+    async function api(path, opts = {}) {
+      const res = await fetch(path, opts);
+      let data;
+      try { data = await res.json(); } catch (e) { throw new Error(`Lỗi máy chủ (${res.status})`); }
+      if (!res.ok) {
+        const d = data.detail;
+        throw new Error(Array.isArray(d) ? d.map(x => x.msg || JSON.stringify(x)).join('; ') : (d || 'Lỗi API'));
+      }
+      return data;
+    }
+
+    async function loadConfig() {
+      const data = await api('/api/config');
+      currentConfig = data.config;
+      document.getElementById('manifestUrl').textContent = data.addon_manifest_url;
+      document.getElementById('cfgAioMeta').value = currentConfig.aiometadata_url || '';
+      document.getElementById('cfgLlmBaseUrl').value = currentConfig.llm_api_base_url || '';
+      document.getElementById('cfgLlmModel').value = currentConfig.llm_model || 'gemini-3.8-flash-high';
+      document.getElementById('cfgColabLimit').value = currentConfig.colab_full_limit_gb || 30;
+      document.getElementById('cfgLibDir').value = currentConfig.library_dir || '';
+      document.getElementById('cfgPort').value = currentConfig.port || 8787;
+      document.getElementById('cfgLanUrl').value = currentConfig.lan_base_url || '';
+      document.getElementById('cfgR2Bucket').value = currentConfig.r2_bucket || '';
+      document.getElementById('cfgR2Endpoint').value = currentConfig.r2_endpoint || '';
+      document.getElementById('cfgR2PublicUrl').value = currentConfig.r2_public_url || '';
+      document.getElementById('cfgR2MaxSize').value = currentConfig.r2_max_size_gb || 9.0;
+      const gpu = document.getElementById('cfgColabGpu');
+      const g = currentConfig.colab_gpu || 'T4';
+      // Giá trị lạ trong config.json vẫn hiện nguyên, tránh lưu nhầm thành rỗng (rỗng = CPU)
+      if (![...gpu.options].some(o => o.value === g)) gpu.add(new Option(g, g));
+      gpu.value = g;
+      fillSecrets(data.secrets_set || {});
+      fillNuvioDefaults();
+    }
+
+    // Trường bí mật: server không trả giá trị thật, chỉ báo đã lưu hay chưa (secrets_set)
+    const SECRET_INPUTS = {
+      aiostreams_url: 'cfgAioStreams', submaker_url: 'cfgSubMaker', gemini_api_key: 'cfgGeminiKey', hf_token: 'cfgHfToken',
+      llm_api_key: 'cfgLlmKey', r2_access_key_id: 'cfgR2AccessKey', r2_secret_access_key: 'cfgR2SecretKey',
+    };
+
+    function fillSecrets(set) {
+      for (const [k, id] of Object.entries(SECRET_INPUTS)) {
+        const el = document.getElementById(id);
+        if (!el.dataset.ph) {
+          el.dataset.ph = el.placeholder || ' ';
+          el.autocomplete = 'new-password';
+          const ctl = document.createElement('div');
+          ctl.className = 'secret-ctl';
+          ctl.innerHTML = `<button type="button" onclick="toggleSecret('${id}', this)">Hiện</button>`
+            + `<label data-clear-wrap><input type="checkbox" data-clear="${k}" style="width:auto;" /> Xóa giá trị đã lưu</label>`;
+          el.after(ctl);
+        }
+        el.value = '';
+        el.placeholder = set[k] ? 'Đã lưu (để trống để giữ nguyên)' : el.dataset.ph.trim();
+        const box = el.nextElementSibling.querySelector('[data-clear]');
+        box.checked = false;
+        box.parentElement.style.display = set[k] ? '' : 'none';
+      }
+    }
+
+    function toggleSecret(id, btn) {
+      const el = document.getElementById(id);
+      el.type = el.type === 'password' ? 'text' : 'password';
+      btn.textContent = el.type === 'password' ? 'Hiện' : 'Ẩn';
+    }
+
+    function fillNuvioDefaults() {
+      const c = currentConfig;
+      document.getElementById('nvEnabled').checked = c.addon_trigger_enabled !== false;
+      document.getElementById('nvNarrationMode').value = c.addon_narration_mode || 'dual';
+      document.getElementById('nvNarratorMale').value = c.addon_narrator_male || 'enceladus';
+      document.getElementById('nvNarratorFemale').value = c.addon_narrator_female || 'ly';
+      document.getElementById('nvNarratorSingle').value = c.addon_narrator_single || 'ly';
+      document.getElementById('nvAudioFormat').value = c.addon_audio_output_format || 'eac3_51';
+      document.getElementById('nvDucking').value = String(c.addon_ducking_volume ?? 0.4);
+      document.getElementById('nvResolution').value = c.addon_resolution || '1080p';
+      document.getElementById('nvMaxSize').value = c.addon_max_size_gb || 20;
+      onNuvioModeChange();
+    }
+
+    function onNuvioModeChange() {
+      const mode = document.getElementById('nvNarrationMode').value;
+      document.getElementById('nvDualRow').style.display = mode === 'dual' ? 'flex' : 'none';
+      document.getElementById('nvSingleRow').style.display = mode === 'single' ? '' : 'none';
+    }
+
+    async function saveNuvioDefaults(btn) {
+      // Chỉ gửi các trường addon_*: PUT /api/config gộp vào cấu hình đang có
+      await withBtn(btn, async () => {
+        await api('/api/config', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            addon_trigger_enabled: document.getElementById('nvEnabled').checked,
+            addon_narration_mode: document.getElementById('nvNarrationMode').value,
+            addon_narrator_male: document.getElementById('nvNarratorMale').value,
+            addon_narrator_female: document.getElementById('nvNarratorFemale').value,
+            addon_narrator_single: document.getElementById('nvNarratorSingle').value,
+            addon_audio_output_format: document.getElementById('nvAudioFormat').value,
+            addon_ducking_volume: parseFloat(document.getElementById('nvDucking').value),
+            addon_resolution: document.getElementById('nvResolution').value,
+            addon_max_size_gb: Math.max(1, parseFloat(document.getElementById('nvMaxSize').value || '20')),
+          }),
+        });
+        await loadConfig();
+        alert('Đã lưu mặc định cho Nuvio TV!');
+      });
+    }
+
+    async function saveConfig(btn) {
+      // Bí mật chỉ gửi khi có nhập (không gửi = server giữ giá trị cũ); tích "Xóa" mà không nhập giá trị mới thì xóa hẳn
+      const secrets = {};
+      const clear = [];
+      for (const [k, id] of Object.entries(SECRET_INPUTS)) {
+        const v = document.getElementById(id).value.trim();
+        if (v) secrets[k] = v;
+        else if (document.querySelector(`[data-clear="${k}"]`)?.checked) clear.push(k);
+      }
+      const updated = {
+        ...currentConfig,
+        ...secrets,
+        clear_secrets: clear,
+        aiometadata_url: document.getElementById('cfgAioMeta').value.trim(),
+        llm_api_base_url: document.getElementById('cfgLlmBaseUrl').value.trim(),
+        colab_gpu: document.getElementById('cfgColabGpu').value,
+        llm_model: document.getElementById('cfgLlmModel').value.trim() || 'gemini-3.8-flash-high',
+        colab_full_limit_gb: parseFloat(document.getElementById('cfgColabLimit').value || '30'),
+        library_dir: document.getElementById('cfgLibDir').value.trim(),
+        port: parseInt(document.getElementById('cfgPort').value || '8787', 10),
+        lan_base_url: document.getElementById('cfgLanUrl').value.trim(),
+        r2_bucket: document.getElementById('cfgR2Bucket').value.trim(),
+        r2_endpoint: document.getElementById('cfgR2Endpoint').value.trim(),
+        r2_public_url: document.getElementById('cfgR2PublicUrl').value.trim(),
+        r2_max_size_gb: Math.min(9.0, Math.max(1.0, parseFloat(document.getElementById('cfgR2MaxSize').value || '9.0'))),
+      };
+      await withBtn(btn, async () => {
+        await api('/api/config', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(updated),
+        });
+        await loadConfig();
+        alert('Đã lưu cấu hình!');
+      });
+    }
+
+    async function searchCatalog() {
+      const mediaType = document.getElementById('searchType').value;
+      const q = document.getElementById('searchQuery').value.trim();
+      const el = document.getElementById('catalogResults');
+      el.innerHTML = '<div class="muted">Đang tìm phim...</div>';
+      try {
+        const data = await api(`/api/catalog?media_type=${encodeURIComponent(mediaType)}&search=${encodeURIComponent(q)}`);
+        el.innerHTML = '';
+        for (const m of data.metas || []) {
+          const card = document.createElement('div');
+          card.className = 'movie-card';
+          card.innerHTML = `<img src="${escapeHtml(m.poster || '')}" alt="" /><div class="title">${escapeHtml(m.name || m.id)}</div>`;
+          card.onclick = () => selectMovie(mediaType, m.id);
+          el.appendChild(card);
+        }
+        if (!data.metas?.length) el.innerHTML = '<div class="muted">Không tìm thấy kết quả.</div>';
+      } catch (e) {
+        el.innerHTML = `<div class="muted">Lỗi: ${escapeHtml(e.message)}</div>`;
+      }
+    }
+
+    async function openById() {
+      const mediaType = document.getElementById('searchType').value;
+      const q = document.getElementById('searchQuery').value.trim();
+      if (!q) return alert('Nhập mã ID (vd tt1375666)');
+      await selectMovie(mediaType, q);
+    }
+
+    let selSeq = 0; // bấm phim khác khi phim trước chưa tải xong: bỏ kết quả cũ
+    async function selectMovie(mediaType, itemId) {
+      const seq = ++selSeq;
+      selectedMeta = null;
+      selectedStream = null;
+      selectedSub = null;
+      document.getElementById('detailPanel').style.display = 'block';
+      document.getElementById('trackSection').style.display = 'none';
+      document.getElementById('episodePicker').style.display = 'none';
+      document.getElementById('streamList').innerHTML = '';
+      document.getElementById('selectedTitle').textContent = 'Đang tải phim...';
+      let data;
+      try {
+        data = await api(`/api/meta/${encodeURIComponent(mediaType)}/${encodeURIComponent(itemId)}`);
+      } catch (e) {
+        if (seq === selSeq) document.getElementById('selectedTitle').textContent = 'Không tải được phim: ' + e.message;
+        return;
+      }
+      if (seq !== selSeq) return;
+      selectedMeta = data.meta;
+      selectedMeta._type = mediaType;
+      document.getElementById('selectedTitle').textContent = `${selectedMeta.name || itemId} (${selectedMeta.resolved_imdb_id || itemId})`;
+
+      const epPicker = document.getElementById('episodePicker');
+      const epSelect = document.getElementById('episodeSelect');
+      if (mediaType === 'series' && Array.isArray(selectedMeta.videos) && selectedMeta.videos.length) {
+        epPicker.style.display = 'block';
+        epSelect.innerHTML = selectedMeta.videos.map(v =>
+          `<option value="${escapeHtml(v.id)}">${epCode(v)} - ${escapeHtml(v.title || v.name || '')}</option>`
+        ).join('');
+        currentTargetId = epSelect.value;
+        lastBatchId = '';  // phim khác: bỏ nút hủy loạt của phim trước
+        document.getElementById('batchResult').innerHTML = '';
+        buildBatchSelects();
+      } else {
+        epPicker.style.display = 'none';
+        currentTargetId = selectedMeta.id || itemId;
+      }
+      // Tự động tải danh sách nguồn TorBox ngay khi chọn phim
+      await loadStreamsAndSubs();
+    }
+
+    async function onEpisodeChange() {
+      currentTargetId = document.getElementById('episodeSelect').value;
+      selectedStream = null;
+      document.getElementById('trackSection').style.display = 'none';
+      await loadStreamsAndSubs();
+    }
+
+    let streamSeq = 0;
+    async function loadStreamsAndSubs() {
+      if (!selectedMeta) return;
+      const mediaType = selectedMeta._type;
+      const imdb = selectedMeta.resolved_imdb_id || '';
+      const target = currentTargetId;
+      const seq = ++streamSeq;  // đổi tập rồi quay lại đúng tập cũ: chỉ lượt tải mới nhất được ghi
+      const stale = () => seq !== streamSeq;
+      // Danh sách nguồn vẽ lại: bỏ nguồn, track và phụ đề của lần tải trước
+      selectedStream = null;
+      latestSubCandidates = [];
+      document.getElementById('trackSection').style.display = 'none';
+      document.getElementById('embedSubNotice').style.display = 'none';
+      document.getElementById('embedSubSelect').value = '';
+      const sEl = document.getElementById('streamList');
+      sEl.innerHTML = '<div class="muted">⏳ Đang tìm kiếm các nguồn phát TorBox / AIOStreams...</div>';
+
+      try {
+        const stData = await api(`/api/streams/${encodeURIComponent(mediaType)}/${encodeURIComponent(target)}?imdb_id=${encodeURIComponent(imdb)}`);
+        if (stale()) return;
+        sEl.innerHTML = '';
+        for (const st of stData.streams || []) {
+          const gb = st.size_bytes ? (st.size_bytes / (1024 ** 3)).toFixed(2) + ' GB' : 'Không rõ dung lượng';
+          const row = document.createElement('div');
+          row.className = 'list-item';
+          row.innerHTML = `<div><div><strong>${escapeHtml(st.name || 'Stream')}</strong> <span class="badge">${gb}</span></div><div class="muted" style="white-space:pre-line;">${escapeHtml(st.title)}</div></div>`;
+          const btn = document.createElement('button');
+          btn.className = 'btn secondary';
+          btn.textContent = 'Chọn & Soi Track';
+          btn.onclick = () => pickStream(st, row);
+          row.appendChild(btn);
+          sEl.appendChild(row);
+        }
+        if (!stData.streams?.length) {
+          sEl.innerHTML = '<div class="muted">Không tìm thấy nguồn TorBox nào cho phim này. Hãy thử kiểm tra lại kết nối addon TorBox.</div>';
+        }
+      } catch (e) {
+        if (stale()) return;
+        sEl.innerHTML = `<div style="color:var(--danger); padding:8px;">❌ Lỗi tải nguồn TorBox: ${escapeHtml(e.message)}</div>`;
+      }
+
+      // Tự động tìm phụ đề SubMaker ngầm (Zero-Click Subtitle)
+      try {
+        const subData = await api(`/api/subtitles/${encodeURIComponent(mediaType)}/${encodeURIComponent(target)}?imdb_id=${encodeURIComponent(imdb)}`);
+        // Đã chọn nguồn thì danh sách theo video_hash của nguồn (pickStream) chính xác hơn: không đè
+        if (stale() || (selectedStream && latestSubCandidates.length)) return;
+        latestSubCandidates = subData.subtitles || [];
+        const subNotice = document.getElementById('embedSubNotice');
+        if (latestSubCandidates.length) {
+          subNotice.style.display = 'block';
+          subNotice.textContent = `✨ Đã chuẩn bị sẵn ${latestSubCandidates.length} phụ đề từ SubMaker. Gemini Voice Director sẽ tự động chọn và đối chiếu khi bắt đầu.`;
+        }
+      } catch (e) {
+        console.warn('Lỗi lấy sub SubMaker:', e);
+      }
+    }
+
+    function onTrackSelectChange() {
+      const sel = document.getElementById('trackSelect');
+      const opt = sel.options[sel.selectedIndex];
+      if (!opt) return;
+      const channels = parseInt(opt.getAttribute('data-channels') || '2', 10);
+      const codec = (opt.getAttribute('data-codec') || '').toUpperCase();
+      const outSel = document.getElementById('audioOutputFormat');
+      const opt51 = outSel.querySelector('option[value="eac3_51"]');
+      const trackNotice = document.getElementById('audioTrackNotice');
+
+      if (['TRUEHD', 'DTS', 'DTS-HD', 'DTS:X', 'FLAC', 'PCM'].some(c => codec.includes(c))) {
+        trackNotice.innerHTML = `<span style="color:#38bdf8;">⚡ Định dạng cao cấp (${escapeHtml(codec)} ${channels}ch). Colab sẽ tự động decode sang PCM và chuẩn hóa Dolby EAC3 5.1 tương thích 100% với TV.</span>`;
+      } else if (channels >= 6) {
+        trackNotice.innerHTML = `<span style="color:#4ade80;">✅ Track âm thanh vòm (${channels} kênh ${escapeHtml(codec)}). Đạt chuẩn rạp chiếu phim.</span>`;
+      } else {
+        trackNotice.innerHTML = `<span style="color:#f59e0b;">ℹ️ Track âm thanh Stereo 2.0 (${escapeHtml(codec)}).</span>`;
+      }
+
+      if (channels < 6) {
+        if (opt51) opt51.disabled = true;
+        outSel.value = 'aac_20';
+        onOutputFormatChange(true);
+      } else {
+        if (opt51) opt51.disabled = false;
+        outSel.value = 'eac3_51';
+        onOutputFormatChange(false);
+      }
+    }
+
+    function onOutputFormatChange(forcedStereo = false) {
+      const fmt = document.getElementById('audioOutputFormat').value;
+      const el = document.getElementById('audioOutputNotice');
+      if (fmt === 'eac3_51') {
+        el.className = '';
+        el.style.color = '#4ade80';
+        el.textContent = '🔊 Âm thanh vòm 5.1 Dolby Digital Plus sẵn sàng: Giữ nguyên 100% hiệu ứng rạp chiếu (5 kênh vệ tinh), giọng thuyết minh tiếng Việt ở loa trung tâm (Center).';
+      } else {
+        el.className = '';
+        if (forcedStereo) {
+          el.style.color = '#f59e0b';
+          el.textContent = '⚠️ Track nguồn gốc là 2 kênh Stereo. Hệ thống tự động khóa đầu ra ở AAC 2.0 để tránh giả lập lỗi kênh.';
+        } else {
+          el.style.color = '#94a3b8';
+          el.textContent = '🔈 Âm thanh Stereo 2.0: Trộn thuyết minh vào 2 kênh chuẩn cho loa TV thông thường hoặc tai nghe.';
+        }
+      }
+    }
+
+    async function pickStream(st, rowEl) {
+      const target = currentTargetId;
+      const meta = selectedMeta;
+      // Đổi tập/phim/nguồn trong lúc chờ thì bỏ kết quả của lượt này
+      const stale = () => selectedStream !== st || currentTargetId !== target || selectedMeta !== meta;
+      document.querySelectorAll('#streamList .list-item').forEach(x => x.classList.remove('selected'));
+      rowEl.classList.add('selected');
+      selectedStream = st;
+      document.getElementById('trackSection').style.display = 'none';
+      document.getElementById('embedSubSelect').value = '';
+      try {
+        const p = await api('/api/probe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: st.url }),
+        });
+        if (stale()) return;
+        document.getElementById('trackSection').style.display = 'block';
+        const sel = document.getElementById('trackSelect');
+        sel.innerHTML = (p.tracks || []).map(t => {
+          const rec = t.recommended ? 'selected' : '';
+          const isSurround = (t.channels || 2) >= 6;
+          const badge = isSurround ? '🔊 5.1/7.1' : '🔈 Stereo';
+          const idx = Number(t.audio_index);
+          const ch = Number(t.channels) || 2;
+          return `<option value="${idx}" data-channels="${ch}" data-codec="${escapeHtml(t.codec || '')}" ${rec}>#${idx} [${escapeHtml(t.language)}] ${escapeHtml((t.codec || '').toUpperCase())} ${ch}ch ${badge} ${t.title ? '- ' + escapeHtml(t.title) : ''} ${t.recommended ? '(Khuyên dùng)' : ''}</option>`;
+        }).join('');
+
+        onTrackSelectChange();
+
+        // Kiểm tra sub nhúng
+        const subTracks = p.subtitle_tracks || [];
+        const viSub = subTracks.find(s => ['vie', 'vi', 'vietnamese'].includes((s.language || '').toLowerCase()));
+        const enSub = subTracks.find(s => ['eng', 'en', 'english'].includes((s.language || '').toLowerCase()));
+        const subNotice = document.getElementById('embedSubNotice');
+        const embSel = document.getElementById('embedSubSelect');
+        if (viSub) {
+          embSel.value = viSub.sub_index;
+          subNotice.style.display = 'block';
+          subNotice.textContent = `✅ Đã phát hiện sub nhúng Tiếng Việt (#${viSub.sub_index} [${viSub.codec}]). Tiến trình sẽ tự động ưu tiên đối chiếu!`;
+        } else if (enSub) {
+          embSel.value = enSub.sub_index;
+          subNotice.style.display = 'block';
+          subNotice.textContent = `ℹ️ Đã phát hiện sub nhúng Tiếng Anh (#${enSub.sub_index} [${enSub.codec}]). Sẽ dùng làm mốc phụ đối chiếu với SubMaker.`;
+        } else {
+          embSel.value = '';
+        }
+      } catch (e) {
+        if (stale()) return;
+        document.getElementById('trackSection').style.display = 'none';
+        rowEl.classList.remove('selected');
+        selectedStream = null;
+        alert('Không probe được stream: ' + e.message);
+        return;
+      }
+
+      // Cập nhật phụ đề SubMaker theo video_hash & filename
+      const mediaType = meta._type;
+      const imdb = meta.resolved_imdb_id || '';
+      try {
+        const subData = await api(
+          `/api/subtitles/${encodeURIComponent(mediaType)}/${encodeURIComponent(target)}?imdb_id=${encodeURIComponent(imdb)}&video_hash=${encodeURIComponent(st.video_hash || '')}&video_size=${st.size_bytes || 0}&filename=${encodeURIComponent(st.filename || '')}`
+        );
+        if (stale()) return;
+        latestSubCandidates = subData.subtitles || [];
+      } catch (e) {
+        console.warn('Lỗi lấy sub SubMaker:', e);
+      }
+    }
+
+    // Thiết lập chung của job, không phụ thuộc nguồn đã chọn; dùng làm template cho loạt tập.
+    function buildTemplatePayload() {
+      const audioOutputFmt = document.getElementById('audioOutputFormat').value;
+
+      const altIds = [];
+      if (selectedMeta.id && selectedMeta.id !== selectedMeta.resolved_imdb_id) {
+        altIds.push(selectedMeta.id);
+      }
+      const payload = {
+        stremio_type: selectedMeta._type,
+        stremio_id: currentTargetId,
+        imdb_id: selectedMeta.resolved_imdb_id || '',
+        alt_ids: altIds,
+        title: selectedMeta.name || currentTargetId,
+        poster: selectedMeta.poster || '',
+        video_url: '',
+        video_size_bytes: 0,
+        video_filename: '',
+        video_hash: '',
+        base_audio_index: null,
+        embedded_sub_index: null,
+        subtitle_mode: 'auto',
+        subtitle_candidates: [],
+        subtitle_url: '',
+        subtitle_srt_text: '',
+        subtitle_lang: 'vie',
+        needs_translate: false,
+        run_ffsubsync: true,
+        voice_id: '',
+        multi_voice_mode: 'presets',
+        ducking_volume: parseFloat(document.getElementById('origAudioVolume').value) / 100.0,
+        force_pipeline: 'auto',
+        worker_version: document.getElementById('jobWorkerVersion')?.value || 'v8_vieneu',
+        narration_mode: document.getElementById('narrationMode')?.value || 'dual',
+        narrator_male: document.getElementById('narratorMale')?.value || 'enceladus',
+        narrator_female: document.getElementById('narratorFemale')?.value || 'ly',
+        narrator_single: document.getElementById('narratorSingle')?.value || 'ly',
+        audio_output_format: audioOutputFmt,
+      };
+      return payload;
+    }
+
+    function buildJobPayload() {
+      const trackVal = document.getElementById('trackSelect').value;
+      const embVal = document.getElementById('embedSubSelect').value;
+      return {
+        ...buildTemplatePayload(),
+        video_url: selectedStream.url,
+        video_size_bytes: selectedStream.size_bytes || 0,
+        video_filename: selectedStream.filename || '',
+        video_hash: selectedStream.video_hash || '',
+        base_audio_index: trackVal !== '' ? parseInt(trackVal, 10) : null,
+        embedded_sub_index: embVal !== '' ? parseInt(embVal, 10) : null,
+        subtitle_candidates: latestSubCandidates,
+      };
+    }
+
+    const BATCH_MAX = 50;
+    let lastBatchId = '';
+    const epCode = v => `S${Number(v.season ?? 1)}E${Number(v.episode ?? 1)}`;  // Number(): metadata ngoài chèn vào HTML
+
+    function buildBatchSelects() {
+      const vids = selectedMeta.videos;
+      const opts = vids.map((v, i) =>
+        `<option value="${i}">${epCode(v)} - ${escapeHtml(v.title || v.name || '')}</option>`).join('');
+      document.getElementById('batchFrom').innerHTML = opts;
+      document.getElementById('batchTo').innerHTML = opts;
+      const cur = Math.max(0, vids.findIndex(v => v.id === currentTargetId));
+      const season = vids[cur].season ?? 1;
+      let last = cur;
+      for (let i = cur + 1; i < vids.length && (vids[i].season ?? 1) === season; i++) last = i;
+      document.getElementById('batchFrom').value = cur;
+      document.getElementById('batchTo').value = last;
+      updateBatchSummary();
+    }
+
+    // Trả về {from, to, ids} nếu khoảng hợp lệ, ngược lại {error}.
+    function batchRange() {
+      const vids = selectedMeta?.videos || [];
+      const a = parseInt(document.getElementById('batchFrom').value, 10);
+      const b = parseInt(document.getElementById('batchTo').value, 10);
+      if (!vids[a] || !vids[b]) return { error: 'Chưa có danh sách tập.' };
+      if (b < a) return { error: '"Đến tập" đang đứng trước "Từ tập".' };
+      const ids = vids.slice(a, b + 1).map(v => v.id);
+      if (ids.length > BATCH_MAX) return { error: `Tối đa ${BATCH_MAX} tập mỗi loạt (đang chọn ${ids.length}).` };
+      return { from: vids[a], to: vids[b], ids };
+    }
+
+    function updateBatchSummary() {
+      const r = batchRange();
+      const el = document.getElementById('batchSummary');
+      el.style.color = r.error ? 'var(--danger)' : '';
+      el.textContent = r.error || `Sẽ chạy ${r.ids.length} tập (${epCode(r.from)} -> ${epCode(r.to)}) trên 1 phiên Colab, giọng và chế độ đọc theo tab 6. Mặc định Nuvio TV (không dùng lựa chọn giọng bên dưới). Tập đã có trong Kho phim sẽ được bỏ qua.`;
+    }
+
+    async function submitSeriesBatch(btn) {
+      if (!selectedMeta || selectedMeta._type !== 'series') return alert('Hãy chọn một phim bộ trước.');
+      const r = batchRange();
+      if (r.error) return alert(r.error);
+      if (!confirm(`Chạy tự động ${r.ids.length} tập (${epCode(r.from)} -> ${epCode(r.to)}) trên 1 phiên Colab?`)) return;
+      const template = buildTemplatePayload();
+      if (btn) btn.disabled = true;  // bấm đúp không tạo 2 loạt
+      try {
+        const data = await api('/api/series-batch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ template, episode_ids: r.ids }),
+        });
+        lastBatchId = data.batch_id;
+        document.getElementById('batchResult').innerHTML = `
+          <div class="muted">Đã tạo loạt <span class="badge">Loạt ${escapeHtml(lastBatchId.slice(0, 6))}</span> gồm ${(data.jobs || []).length} job.</div>
+          <button class="btn secondary" onclick="switchTab('jobs')">Xem tab 2. Tiến trình Colab</button>
+          <button class="btn danger" data-batch="${escapeHtml(lastBatchId)}" onclick="cancelSeriesBatch(this.dataset.batch, this)">Hủy cả loạt</button>`;
+        await refreshJobs();
+      } catch (e) {
+        alert('Không tạo được loạt tập: ' + e.message);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function cancelSeriesBatch(batchId, btn) {
+      if (!batchId || !confirm(`Hủy toàn bộ các tập còn lại của loạt ${batchId.slice(0, 6)}?`)) return;
+      if (btn) btn.disabled = true;
+      try {
+        const data = await api(`/api/series-batch/${encodeURIComponent(batchId)}/cancel`, { method: 'POST' });
+        alert(`Đã hủy ${data.cancelled} job.`);
+        await refreshJobs();
+      } catch (e) {
+        alert('Không hủy được loạt: ' + e.message);
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function submitJob(btn) {
+      if (!selectedMeta || !selectedStream) return alert('Vui lòng chọn phim và nguồn video TorBox!');
+      await withBtn(btn, () => postJob(buildJobPayload()));
+    }
+
+    async function postJob(payload) {
+      await api('/api/jobs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      await refreshJobs();
+      switchTab('jobs');
+    }
+
+    // Thư viện giọng mẫu cục bộ (khối đang ẩn ở tab 4)
+    async function refreshVoices() {
+      const data = await api('/api/voices');
+      const list = document.getElementById('voicesList');
+      const voices = data.voices || [];
+      list.innerHTML = voices.map(v => `
+        <div class="list-item">
+          <div>
+            <strong>${escapeHtml(v.name)}</strong> <span class="badge">${escapeHtml(v.mode)}</span>
+            <span class="muted">${escapeHtml(v.instruct || v.file_path)}</span>
+            ${v.mode === 'clone' ? `<div style="margin-top:6px;"><audio controls preload="none" src="/api/voices/${encodeURIComponent(v.id)}/audio" style="height:28px; max-width:260px;"></audio></div>` : ''}
+          </div>
+          <button class="btn danger" data-id="${escapeHtml(v.id)}" data-name="${escapeHtml(v.name)}" onclick="deleteVoice(this.dataset.id, this.dataset.name)">Xóa</button>
+        </div>
+      `).join('');
+    }
+
+    async function seedDefaultVoices() {
+      await api('/api/voices/seed-defaults', { method: 'POST' });
+      await refreshVoices();
+    }
+
+    async function uploadCloneVoice() {
+      const name = document.getElementById('cloneName').value.trim();
+      const file = document.getElementById('cloneFile').files[0];
+      if (!name || !file) return alert('Nhập tên và chọn file âm thanh!');
+      const fd = new FormData();
+      fd.append('name', name);
+      fd.append('instruct', document.getElementById('cloneRoleSelect').value);
+      fd.append('ref_text', document.getElementById('cloneRefText').value.trim());
+      fd.append('file', file);
+      await fetch('/api/voices/clone', { method: 'POST', body: fd });
+      await refreshVoices();
+    }
+
+    async function saveDesignVoice() {
+      const name = document.getElementById('designName').value.trim();
+      const instruct = document.getElementById('designInstruct').value.trim();
+      if (!name || !instruct) return alert('Nhập đủ tên và mô tả giọng!');
+      await api('/api/voices/design', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, instruct }),
+      });
+      await refreshVoices();
+    }
+
+    async function deleteVoice(id, name) {
+      if (!confirm(`Xóa giọng mẫu "${name || id}" khỏi thư viện cục bộ?`)) return;
+      await api(`/api/voices/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      await refreshVoices();
+    }
+
+    const JOB_STATUS_VI = {
+      queued: 'Đang chờ lượt', preparing_sub: 'Chuẩn bị phụ đề', running_colab: 'Đang đọc thuyết minh',
+      downloading: 'Đang tải về', mixing: 'Đang hòa âm', exporting: 'Đang xuất file',
+      muxing: 'Đang đóng gói', completed: 'Hoàn tất', failed: 'Lỗi',
+    };
+    const JOB_KIND_VI = { story: 'Truyện nói', design: 'Tạo giọng', script: 'Phân vai' };
+    function jobLabel(j) {
+      if (isJobDone(j)) return JOB_STATUS_VI[j.status] || j.status;
+      if (j.kind === 'script') return 'Đang phân vai';
+      if (j.kind === 'design' && j.status === 'running_colab') return 'Đang tạo giọng trên Colab';
+      return JOB_STATUS_VI[j.status] || j.status;
+    }
+    const CANCELLED_MSG = 'Đã hủy theo yêu cầu.';
+    let lastJobsJson = '';
+    const openLogs = new Set();
+    const fullLogs = new Map(); // job_id -> log đầy đủ (chỉ tải cho job đã xong khi người dùng bấm xem)
+
+    // tt123:6:7 hoặc tmdb:1:6:7 -> S06E07; kitsu:123:5 -> Tập 5; phim lẻ -> ''
+    function episodeLabel(id) {
+      const p = String(id || '').split(':');
+      if (p[0] === 'kitsu') return p.length === 3 && /^\d+$/.test(p[2]) ? `Tập ${p[2]}` : '';
+      const [s, e] = p.slice(-2);
+      return p.length >= 3 && /^\d+$/.test(s) && /^\d+$/.test(e) ? `S${s.padStart(2, '0')}E${e.padStart(2, '0')}` : '';
+    }
+
+    function isJobDone(j) { return j.status === 'completed' || j.status === 'failed'; }
+
+    async function refreshJobs() {
+      const data = await api('/api/jobs');
+      const jobs = data.jobs || [];
+      document.getElementById('jobCount').textContent = jobs.length;
+      storyJobsHook(jobs);
+      // Chỉ vẽ lại khi có thay đổi, để không làm nhảy chỗ đang cuộn đọc log
+      const json = JSON.stringify(jobs);
+      if (json === lastJobsJson) return;
+      lastJobsJson = json;
+      const el = document.getElementById('jobsList');
+      if (!jobs.length) { el.innerHTML = '<div class="muted">Chưa có job nào.</div>'; return; }
+      const scroll = {};
+      el.querySelectorAll('details[data-id] .logs').forEach(box => {
+        scroll[box.parentElement.dataset.id] = { top: box.scrollTop, atBottom: box.scrollTop + box.clientHeight >= box.scrollHeight - 4 };
+      });
+      const finished = jobs.filter(isJobDone).length;
+      el.innerHTML = (finished ? `<div style="text-align:right; margin-bottom:8px;">
+          <button class="btn secondary" onclick="clearFinishedJobs(this, ${finished})">Xóa ${finished} job đã xong</button></div>` : '')
+        + jobs.map(j => {
+          const done = isJobDone(j);
+          const cancelled = j.status === 'failed' && j.error === CANCELLED_MSG;
+          const badgeStyle = j.status === 'completed'
+            ? 'background:#14532d; color:#86efac;'
+            : (j.status === 'failed' ? 'background:#7f1d1d; color:#fecaca;' : 'background:#0c4a6e; color:#bae6fd;');
+          const label = cancelled ? 'Đã hủy' : jobLabel(j);
+          // Tiêu đề job của loạt đã có SxEy thì không lặp badge tập
+          const ep = j.batch_id && /S\d+E\d+/i.test(j.title || '') ? '' : episodeLabel(j.stremio_id);
+          const logs = fullLogs.get(j.id) || j.logs || [];
+          const logCount = j.log_count ?? logs.length;
+          return `
+          <div class="card" style="background:#0f172a;">
+            <div class="job-head" style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center;">
+              <div>
+                <strong>${escapeHtml(j.title)}</strong>
+                ${ep ? `<span class="badge">${ep}</span>` : ''}
+                ${j.batch_id ? `<span class="badge">Loạt ${escapeHtml(j.batch_id.slice(0, 6))}</span>` : ''}
+                <span class="badge" style="${badgeStyle}">${escapeHtml(label)}${done ? '' : ` (${j.progress ?? 0}%)`}</span>
+                ${JOB_KIND_VI[j.kind] ? `<span class="badge">${JOB_KIND_VI[j.kind]}</span>` : ''}
+                <span class="badge">${j.source === 'nuvio' ? 'Từ Nuvio TV' : 'Từ web'}</span>
+                <span class="muted">${escapeHtml(new Date(j.created_at).toLocaleString('vi-VN'))}</span>
+              </div>
+              ${j.kind === 'design' && j.status === 'completed' ? `<button class="btn green" onclick="dsOpenJob('${escapeHtml(j.id)}')">🎧 Nghe ứng viên (tab 4)</button>` : ''}
+              ${j.status === 'completed' && !JOB_KIND_VI[j.kind] ? `<button class="btn secondary" data-id="${escapeHtml(j.id)}" onclick="toggleCastReport(this.dataset.id)">🎭 Phân vai</button>` : ''}
+              ${j.status === 'completed' && !JOB_KIND_VI[j.kind] ? `<button class="btn secondary" onclick="switchTab('library')">📚 Xem Kho phim</button>` : ''}
+              ${j.batch_id && !done ? `<button class="btn danger" data-batch="${escapeHtml(j.batch_id)}" onclick="cancelSeriesBatch(this.dataset.batch, this)">Hủy loạt</button>` : ''}
+              ${done ? '' : `<button class="btn danger" onclick="cancelJob('${escapeHtml(j.id)}')">Hủy job</button>`}
+            </div>
+            ${j.error && !cancelled ? `<div style="color:var(--danger); margin-top:4px;">${escapeHtml(j.error)}</div>` : ''}
+            <div data-cast="${escapeHtml(j.id)}">${castReportHtml(j.id)}</div>
+            <details data-id="${escapeHtml(j.id)}" ${!done || openLogs.has(j.id) ? 'open' : ''} style="margin-top:8px;">
+              <summary class="muted" style="cursor:pointer;">Log (${logCount} dòng${logs.length < logCount ? `, đang hiện ${logs.length} dòng cuối` : ''})</summary>
+              ${done && logs.length < logCount ? `<button class="btn secondary" style="margin-top:6px;" data-id="${escapeHtml(j.id)}" onclick="loadFullLog(this.dataset.id, this)">Xem toàn bộ log</button>` : ''}
+              <div class="logs" style="margin-top:6px;">${escapeHtml(logs.join('\n'))}</div>
+            </details>
+          </div>
+        `;
+        }).join('');
+      el.querySelectorAll('details[data-id]').forEach(d => {
+        d.addEventListener('toggle', () => (d.open ? openLogs.add(d.dataset.id) : openLogs.delete(d.dataset.id)));
+        const box = d.querySelector('.logs');
+        const prev = scroll[d.dataset.id];
+        box.scrollTop = !prev || prev.atBottom ? box.scrollHeight : prev.top;
+      });
+    }
+
+    async function cancelJob(id) {
+      if (!confirm('Hủy job này? Phiên Colab GPU của job sẽ bị tắt.')) return;
+      try {
+        await api(`/api/jobs/${encodeURIComponent(id)}/cancel`, { method: 'POST' });
+      } catch (err) {
+        alert('Không hủy được job: ' + err.message);
+      }
+      await refreshJobs();
+    }
+
+    async function loadFullLog(id, btn) {
+      await withBtn(btn, async () => {
+        const d = await api(`/api/jobs/${encodeURIComponent(id)}`);
+        fullLogs.set(id, d.job.logs || []);
+        openLogs.add(id);
+        lastJobsJson = ''; // ép vẽ lại
+        await refreshJobs();
+      });
+    }
+
+    async function clearFinishedJobs(btn, n) {
+      if (!confirm(`Xóa ${n} job đã xong khỏi danh sách? Báo cáo phân vai (.cast.json) của các job này cũng bị xóa.`)) return;
+      await withBtn(btn, async () => {
+        await api('/api/jobs', { method: 'DELETE' });
+        fullLogs.clear();
+        await refreshJobs();
+      });
+    }
+
+    const MIX_VI = { '5.1_center_duck': '5.1 giảm kênh giữa', '2.0_ducking': 'Stereo 2.0', story: 'Truyện nói', channel_aware: 'Theo số kênh nguồn' };
+    let lastLibJson = '';
+    async function refreshLibrary() {
+      const data = await api('/api/library');
+      const items = data.items || [];
+      document.getElementById('libCount').textContent = items.length;
+      const json = JSON.stringify(items);
+      if (json === lastLibJson) return;
+      lastLibJson = json;
+      const el = document.getElementById('libraryList');
+      if (!items.length) { el.innerHTML = '<div class="muted">Kho phim hiện đang trống.</div>'; return; }
+      el.innerHTML = items.map(it => `
+        <div class="list-item">
+          <div>
+            <strong>${escapeHtml(it.title)}</strong>
+            ${episodeLabel(it.stremio_id) ? `<span class="badge">${episodeLabel(it.stremio_id)}</span>` : ''}
+            <span class="badge">${(it.size_bytes / (1024 ** 3)).toFixed(2)} GB</span>
+            <span class="badge">${escapeHtml(MIX_VI[it.mix_mode] || it.mix_mode)}</span>
+            <div class="muted">${escapeHtml(it.filename)}</div>
+          </div>
+          <div>
+            ${it.dub_audio_path ? `<button class="btn secondary" data-id="${escapeHtml(it.id)}" onclick="remuxLibrary(this.dataset.id, this)">Ghép lại video khác (Local)</button>` : ''}
+            <button class="btn danger" data-id="${escapeHtml(it.id)}" onclick="deleteLibrary(this.dataset.id, this)">Xóa khỏi kho</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function remuxLibrary(id, btn) {
+      const url = prompt('Nhập đường dẫn file video trên máy hoặc link TorBox mới để ghép lại với audio thuyết minh sẵn có:');
+      if (!url) return;
+      await withBtn(btn, async () => {
+        try {
+          await api(`/api/library/${encodeURIComponent(id)}/remux`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ video_url: url.trim() }),
+          });
+        } catch (e) {
+          throw new Error('Lỗi ghép lại: ' + e.message);
+        }
+        await refreshLibrary();
+        alert('Đã ghép xong bản phim mới vào Kho phim!');
+      });
+    }
+
+    async function deleteLibrary(id, btn) {
+      if (!confirm('Xóa phim này khỏi Kho phim và ổ cứng?')) return;
+      await withBtn(btn, async () => {
+        await api(`/api/library/${encodeURIComponent(id)}`, { method: 'DELETE' });
+        await refreshLibrary();
+      });
+    }
+
+    // Giọng thuyết minh: giọng hợp thuyết minh nhất lên đầu (⭐ = đề xuất)
+    async function loadNarratorVoices(refresh = false) {
+      try {
+        const data = await api('/api/narrator-voices');
+        const label = (v) => `${v.recommended ? '⭐ ' : ''}${v.name} (${v.id})${v.timbre ? ' - ' + v.timbre : ''}`;
+        const fill = (id, list, prefix) => {
+          const sel = document.getElementById(id);
+          if (!sel) return;
+          const prev = sel.value;
+          sel.innerHTML = list.map(v => `<option value="${escapeHtml(v.id)}">${escapeHtml(prefix + label(v))}</option>`).join('');
+          if (prev && list.some(v => v.id === prev)) sel.value = prev;
+        };
+        fill('narratorMale', data.male || [], 'Nam: ');
+        fill('narratorFemale', data.female || [], 'Nữ: ');
+        fill('narratorSingle', [...(data.female || []), ...(data.male || [])], '');
+        fill('nvNarratorMale', data.male || [], '');
+        fill('nvNarratorFemale', data.female || [], '');
+        fill('nvNarratorSingle', [...(data.female || []), ...(data.male || [])], '');
+        if (!refresh) fillNuvioDefaults(); // làm mới sau khi thêm giọng: không đè lựa chọn chưa lưu ở tab 6
+      } catch (e) {
+        console.warn('Không tải được danh sách giọng thuyết minh', e);
+      }
+      onNarrationModeChange();
+    }
+
+    function onNarrationModeChange() {
+      const mode = document.getElementById('narrationMode')?.value || 'dual';
+      const dual = document.getElementById('narratorDualRow');
+      const single = document.getElementById('narratorSingleRow');
+      if (dual) dual.style.display = mode === 'dual' ? 'flex' : 'none';
+      if (single) single.style.display = mode === 'single' ? '' : 'none';
+    }
+
+    // ===== Kho giọng OmniVoice: nghe clip mẫu thật =====
+    const EMO_VI = { normal: 'Bình thường', angry: 'Giận', happy: 'Vui', sad: 'Buồn' };
+    async function checkColabAuth(btn) {
+      const el = document.getElementById('colabAuthStatus');
+      el.textContent = 'Đang kiểm tra...';
+      await withBtn(btn, async () => { try {
+        const d = await api('/api/colab/auth');
+        el.textContent = d.ok ? '✅ Colab đã đăng nhập.' : '⚠️ Colab chưa đăng nhập hoặc đăng nhập đã hết hạn.';
+      } catch (e) { el.textContent = '❌ ' + e.message; } });
+    }
+
+    async function startColabLogin(btn) {
+      if (!confirm('Xóa đăng nhập Colab hiện tại và đăng nhập lại?')) return;
+      const el = document.getElementById('colabAuthStatus');
+      el.textContent = 'Đang tạo link đăng nhập...';
+      await withBtn(btn, async () => { try {
+        const d = await api('/api/colab/login', { method: 'POST' });
+        document.getElementById('colabLoginUrl').href = d.url;
+        document.getElementById('colabCode').value = '';
+        document.getElementById('colabLoginBox').style.display = 'block';
+        el.textContent = 'Đã xóa đăng nhập cũ. Làm theo 2 bước dưới để đăng nhập lại.';
+      } catch (e) { el.textContent = '❌ ' + e.message; } });
+    }
+
+    async function submitColabCode(btn) {
+      const el = document.getElementById('colabAuthStatus');
+      el.textContent = 'Đang xác nhận mã...';
+      await withBtn(btn, async () => { try {
+        await api('/api/colab/login/code', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: document.getElementById('colabCode').value }),
+        });
+        document.getElementById('colabLoginBox').style.display = 'none';
+        el.textContent = '✅ Đăng nhập Colab thành công.';
+      } catch (e) { el.textContent = '❌ ' + e.message; } });
+    }
+
+    const bankClips = (v, t) => Object.keys(EMO_VI).map(emo => emo in (v.clips || {}) ? `
+      <div class="emo-label">${EMO_VI[emo]}${v.clips[emo] ? ': ' + escapeHtml(v.clips[emo]) : ''}</div>
+      <audio controls preload="none" src="/api/voice-bank/${encodeURIComponent(v.id)}/${emo}?t=${t}"></audio>` : '').join('');
+    let myVoices = [];
+
+    async function loadVoiceBank() {
+      const el = document.getElementById('bankList');
+      const mine = document.getElementById('myVoicesList');
+      try {
+        const data = await api('/api/voice-bank');
+        const t = Date.now(); // clip của giọng của tôi có thể vừa thay: tránh cache
+        myVoices = data.voices.filter(v => v.custom);
+        el.innerHTML = data.voices.filter(v => !v.custom).map(v => `
+          <div class="bank-card">
+            <strong>${escapeHtml(v.name)}</strong>
+            <span class="badge">${v.gender === 'female' ? 'Nữ' : 'Nam'}</span>
+            <span class="badge">${escapeHtml(v.id)}</span>
+            <div class="muted">${escapeHtml(v.timbre)}</div>
+            ${bankClips(v, t)}
+          </div>`).join('');
+        renderMyVoices(t);
+      } catch (err) {
+        el.innerHTML = `<div class="muted">Không tải được kho giọng: ${escapeHtml(err.message)}</div>`;
+        mine.innerHTML = el.innerHTML;
+      }
+    }
+
+    // ===== Giọng của tôi: sửa, thêm clip cảm xúc, xóa =====
+    const opt = (entries, cur) => entries.map(([k, v]) => `<option value="${escapeHtml(k)}" ${k === cur ? 'selected' : ''}>${escapeHtml(v)}</option>`).join('');
+
+    function renderMyVoices(t) {
+      const el = document.getElementById('myVoicesList');
+      if (!myVoices.length) {
+        el.innerHTML = '<div class="muted">Chưa có giọng nào. Tạo giọng từ mô tả hoặc nhân bản từ file âm thanh ở bên dưới.</div>';
+        return;
+      }
+      el.innerHTML = myVoices.map((v, i) => `
+        <div class="bank-card">
+          <strong>${escapeHtml(v.name)}</strong>
+          <span class="badge">${v.gender === 'female' ? 'Nữ' : 'Nam'}</span>
+          ${v.age_group ? `<span class="badge">${escapeHtml(ST_AGE_VI[v.age_group] || v.age_group)}</span>` : ''}
+          ${v.kind ? `<span class="badge">${v.kind === 'design' ? 'Tạo từ mô tả' : 'Nhân bản'}</span>` : ''}
+          <span class="badge">${escapeHtml(v.id)}</span>
+          ${v.instruct ? `<div class="muted">${escapeHtml(v.instruct)}</div>` : ''}
+          ${bankClips(v, t)}
+          <details style="margin-top:8px;">
+            <summary class="muted" style="cursor:pointer;">✏️ Sửa</summary>
+            <label>Tên</label><input id="mvName${i}" type="text" maxlength="80" value="${escapeHtml(v.name)}" />
+            <div class="row">
+              <div><label>Giới tính</label><select id="mvGender${i}">${opt([['male', 'Nam'], ['female', 'Nữ']], v.gender)}</select></div>
+              <div><label>Tuổi</label><select id="mvAge${i}">${opt(Object.entries(ST_AGE_VI), v.age_group || 'adult')}</select></div>
+            </div>
+            <label>Lời nói trong clip Bình thường (trống = Colab tự nhận dạng)</label>
+            <input id="mvText${i}" type="text" value="${escapeHtml((v.clips || {}).normal || '')}" />
+            <button class="btn" onclick="mvSave(${i}, this)">Lưu</button>
+          </details>
+          <details style="margin-top:6px;">
+            <summary class="muted" style="cursor:pointer;">➕ Thêm clip cảm xúc</summary>
+            <label>Cảm xúc</label><select id="mvEmo${i}">${opt(Object.entries(EMO_VI), 'happy')}</select>
+            <label>File âm thanh</label><input id="mvFile${i}" type="file" accept=".wav,.mp3,.m4a,.flac,.ogg,audio/*" />
+            <label>Lời nói trong clip (tùy chọn)</label><input id="mvClipText${i}" type="text" />
+            <div class="row">
+              <div><label>Bắt đầu (giây)</label><input id="mvStart${i}" type="number" min="0" step="0.1" /></div>
+              <div><label>Kết thúc (giây)</label><input id="mvEnd${i}" type="number" min="0" step="0.1" /></div>
+            </div>
+            <button class="btn" onclick="mvAddClip(${i}, this)">Tải clip lên</button>
+          </details>
+          <button class="btn danger" onclick="mvDelete(${i})">Xóa giọng</button>
+        </div>`).join('');
+    }
+
+    // Khóa nút trong lúc gọi API, báo lỗi bằng alert
+    async function withBtn(btn, fn) {
+      if (btn) btn.disabled = true;
+      try { return await fn(); } catch (e) { alert(e.message); } finally { if (btn) btn.disabled = false; }
+    }
+
+    function clipForm(file, refText, start, end) {
+      const fd = new FormData();
+      fd.append('file', file);
+      if (refText.trim()) fd.append('ref_text', refText.trim());
+      if (start !== '') fd.append('start_sec', start);
+      if (end !== '') fd.append('end_sec', end);
+      return fd;
+    }
+
+    // Sau khi thêm/sửa/xóa giọng: làm mới mọi danh sách chọn giọng (tab 1, 4, 6, 7, 8)
+    async function refreshAllVoiceLists() {
+      await Promise.all([loadVoiceBank(), loadNarratorVoices(true), loadStoryOptions()]);
+      castAddVoices(stOpts.voices);
+    }
+
+    async function mvSave(i, btn) {
+      const v = myVoices[i];
+      const name = document.getElementById('mvName' + i).value.trim();
+      if (!name) return alert('Tên giọng không được trống.');
+      const body = { name, gender: document.getElementById('mvGender' + i).value, age_group: document.getElementById('mvAge' + i).value };
+      const text = document.getElementById('mvText' + i).value.trim();
+      if (text !== ((v.clips || {}).normal || '')) Object.assign(body, { emotion: 'normal', ref_text: text });
+      await withBtn(btn, async () => {
+        await api(`/api/custom-voices/${encodeURIComponent(v.id)}`, { method: 'PATCH', headers: ST_JSON, body: JSON.stringify(body) });
+        await refreshAllVoiceLists();
+      });
+    }
+
+    async function mvAddClip(i, btn) {
+      const v = myVoices[i];
+      const file = document.getElementById('mvFile' + i).files[0];
+      if (!file) return alert('Chọn file âm thanh.');
+      const emo = document.getElementById('mvEmo' + i).value;
+      const fd = clipForm(file, document.getElementById('mvClipText' + i).value,
+        document.getElementById('mvStart' + i).value, document.getElementById('mvEnd' + i).value);
+      await withBtn(btn, async () => {
+        await api(`/api/custom-voices/${encodeURIComponent(v.id)}/clips/${encodeURIComponent(emo)}`, { method: 'POST', body: fd });
+        await loadVoiceBank();
+      });
+    }
+
+    async function mvDelete(i) {
+      const v = myVoices[i];
+      if (!confirm(`Xóa giọng "${v.name}"? Clip mẫu bị xóa vĩnh viễn; truyện/nhân vật đang dùng giọng này sẽ tự chọn giọng khác khi đọc.`)) return;
+      try {
+        await api(`/api/custom-voices/${encodeURIComponent(v.id)}`, { method: 'DELETE' });
+      } catch (e) {
+        return alert('Không xóa được giọng: ' + e.message);
+      }
+      await refreshAllVoiceLists();
+    }
+
+    async function cvClone(btn) {
+      const name = document.getElementById('cvName').value.trim();
+      const file = document.getElementById('cvFile').files[0];
+      if (!name || !file) return alert('Nhập tên giọng và chọn file âm thanh.');
+      const fd = clipForm(file, document.getElementById('cvText').value,
+        document.getElementById('cvStart').value, document.getElementById('cvEnd').value);
+      fd.append('name', name);
+      fd.append('gender', document.getElementById('cvGender').value);
+      fd.append('age_group', document.getElementById('cvAge').value);
+      await withBtn(btn, async () => {
+        await api('/api/custom-voices/clone', { method: 'POST', body: fd });
+        ['cvName', 'cvText', 'cvStart', 'cvEnd', 'cvFile'].forEach(id => { document.getElementById(id).value = ''; });
+        await refreshAllVoiceLists();
+        alert(`Đã lưu "${name}" vào Giọng của tôi.`);
+      });
+    }
+
+    // ===== Tạo giọng từ mô tả (từ vựng instruct OmniVoice, mỗi nhóm đúng 1 giá trị) =====
+    const DS_GENDER = [['male', 'Nam'], ['female', 'Nữ']];
+    const DS_AGE = [['child', 'Trẻ em'], ['teenager', 'Thiếu niên'], ['young adult', 'Thanh niên'], ['middle-aged', 'Trung niên'], ['elderly', 'Người già']];
+    const DS_PITCH = [['very low pitch', 'Rất trầm'], ['low pitch', 'Trầm'], ['moderate pitch', 'Vừa'], ['high pitch', 'Cao'], ['very high pitch', 'Rất cao']];
+    const dsPick = (v, list, def) => (list.some(([k]) => k === v) ? v : def);
+    const dsNewRow = i => ({ name: `Giọng ${i + 1}`, gender: 'female', age: 'young adult', pitch: 'moderate pitch', whisper: false, note: '' });
+    let dsRows = [dsNewRow(0)];
+    let dsJobId = '';
+    let dsTimer = null;
+    const DS_STORE = 'dsJobId';
+
+    function dsSetCount() {
+      const n = Math.min(6, Math.max(1, parseInt(document.getElementById('dsCount').value, 10) || 1));
+      while (dsRows.length < n) dsRows.push(dsNewRow(dsRows.length));
+      dsRows.length = n;
+      dsRender();
+    }
+
+    function dsSetMode(m) {
+      document.querySelectorAll('#dsModes button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+      document.getElementById('dsAuto').style.display = m === 'auto' ? '' : 'none';
+    }
+
+    function dsRender() {
+      const sel = (i, f, list, cur) => `<select data-di="${i}" data-df="${f}" style="min-width:0;">${opt(list, cur)}</select>`;
+      document.getElementById('dsRowsWrap').innerHTML = `<div class="tbl-wrap"><table class="cast-table">
+        <tr><th>#</th><th>Tên</th><th>Giới tính</th><th>Tuổi</th><th>Cao độ</th><th>Thì thầm</th></tr>
+        ${dsRows.map((r, i) => `<tr>
+          <td>${i + 1}</td>
+          <td><input type="text" maxlength="80" data-di="${i}" data-df="name" value="${escapeHtml(r.name)}" style="min-width:140px;" />
+            ${r.note ? `<div class="muted">💡 ${escapeHtml(r.note)}</div>` : ''}</td>
+          <td>${sel(i, 'gender', DS_GENDER, r.gender)}</td>
+          <td>${sel(i, 'age', DS_AGE, r.age)}</td>
+          <td>${sel(i, 'pitch', DS_PITCH, r.pitch)}</td>
+          <td><input type="checkbox" data-di="${i}" data-df="whisper" ${r.whisper ? 'checked' : ''} style="width:auto;" /></td>
+        </tr>`).join('')}</table></div>`;
+    }
+
+    function dsRowInput(e) {
+      const t = e.target;
+      const f = t.dataset.df;
+      if (!f) return;
+      dsRows[+t.dataset.di][f] = f === 'whisper' ? t.checked : t.value;
+    }
+
+    async function dsPolish(btn) {
+      const description = document.getElementById('dsDesc').value.trim();
+      if (!description) return alert('Hãy mô tả các nhân vật cần tạo giọng.');
+      const count = dsRows.length;
+      await withBtn(btn, async () => {
+        const d = await api('/api/voice-design/polish', { method: 'POST', headers: ST_JSON, body: JSON.stringify({ description, count }) });
+        (d.voices || []).slice(0, count).forEach((v, i) => {
+          dsRows[i] = {
+            name: String(v.name || '').trim() || dsRows[i].name,
+            gender: dsPick(v.gender, DS_GENDER, 'male'),
+            age: dsPick(v.age, DS_AGE, 'young adult'),
+            pitch: dsPick(v.pitch, DS_PITCH, 'moderate pitch'),
+            whisper: v.whisper === true,
+            note: String(v.note || ''),
+          };
+        });
+        dsRender();
+      });
+    }
+
+    async function dsRun(btn) {
+      const text = document.getElementById('dsText').value.trim();
+      if (!text) return alert('Hãy nhập câu mẫu để đọc thử.');
+      const candidates = Math.min(4, Math.max(1, parseInt(document.getElementById('dsCands').value, 10) || 1));
+      const voices = dsRows.map((r, i) => ({ name: r.name.trim() || `Giọng ${i + 1}`, gender: r.gender, age: r.age, pitch: r.pitch, whisper: !!r.whisper }));
+      if (!confirm(`Tạo ${voices.length} giọng x ${candidates} ứng viên = ${voices.length * candidates} clip trên Colab GPU (xếp hàng chung với các job khác)?`)) return;
+      await withBtn(btn, async () => {
+        const d = await api('/api/voice-design/jobs', { method: 'POST', headers: ST_JSON, body: JSON.stringify({ voices, candidates, text: text.slice(0, 300) }) });
+        dsWatch(d.job.id);
+        refreshJobs();
+      });
+    }
+
+    function dsWatch(id) {
+      clearInterval(dsTimer);
+      dsJobId = id;
+      try { localStorage.setItem(DS_STORE, id); } catch (e) { /* chỉ để mở lại trang vẫn thấy ứng viên */ }
+      document.getElementById('dsResults').innerHTML = '';
+      document.getElementById('dsStatus').textContent = '⏳ Đang gửi job tạo giọng...';
+      dsTimer = setInterval(dsPoll, 3000);
+      dsPoll();
+    }
+
+    function dsOpenJob(id) {
+      switchTab('voices');
+      dsWatch(id);
+      document.getElementById('dsCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    let dsBusy = false;
+    async function dsPoll() {
+      if (dsBusy) return; // lượt trước chưa xong: không chồng request
+      dsBusy = true;
+      try { await dsPollOnce(); } finally { dsBusy = false; }
+    }
+
+    async function dsPollOnce() {
+      const id = dsJobId;
+      const st = document.getElementById('dsStatus');
+      let d;
+      try {
+        d = await api(`/api/voice-design/jobs/${encodeURIComponent(id)}`);
+      } catch (e) {
+        if (id !== dsJobId) return;
+        clearInterval(dsTimer);
+        try { localStorage.removeItem(DS_STORE); } catch (err) { /* bỏ qua */ }
+        st.textContent = 'Không xem được job tạo giọng: ' + e.message;
+        return;
+      }
+      if (id !== dsJobId) return;
+      if (d.status === 'completed' || d.status === 'failed') {
+        clearInterval(dsTimer);
+        st.textContent = d.status === 'completed'
+          ? 'Đã tạo xong. Nghe từng ứng viên, đặt tên rồi bấm "Giữ giọng này".'
+          : `Tạo giọng lỗi${d.error ? ': ' + d.error : ''}. Xem log ở tab 2.`;
+        if (d.status === 'completed') dsRenderResults(d);
+        return;
+      }
+      const label = JOB_STATUS_VI[d.status] === undefined || d.status === 'running_colab' ? 'Đang tạo giọng trên Colab' : JOB_STATUS_VI[d.status];
+      st.textContent = `⏳ ${label}${d.progress != null ? ` (${Number(d.progress)}%)` : ''}. Có thể mất vài phút; log ở tab 2.`;
+    }
+
+    function dsRenderResults(d) {
+      const html = (d.voices || []).map((v, vi) => {
+        const vIdx = Number(v.index ?? vi);
+        return `<div class="card" style="background:#0f172a; margin-top:10px;">
+          <strong>${escapeHtml(v.name)}</strong> <span class="badge">${escapeHtml(v.instruct)}</span>
+          <div class="bank-grid">${(v.candidates || []).map(c => {
+            const ci = Number(c.index);
+            return `<div class="bank-card">
+              <div class="emo-label">Ứng viên ${ci + 1}</div>
+              <audio controls preload="none" src="${escapeHtml(c.url)}"></audio>
+              <label>Tên khi giữ</label>
+              <input id="dsKeep_${vIdx}_${ci}" type="text" maxlength="80" value="${escapeHtml(v.name)}" />
+              ${c.kept ? '<button class="btn green" disabled>✓ Đã giữ</button>' : `<button class="btn green" onclick="dsKeep(${vIdx}, ${ci}, this)">⭐ Giữ giọng này</button>`}
+            </div>`;
+          }).join('')}</div>
+        </div>`;
+      }).join('');
+      document.getElementById('dsResults').innerHTML = html
+        ? html + '<button class="btn" style="margin-top:10px;" onclick="dsDiscard(this)">🗑️ Bỏ các ứng viên này</button>'
+        : '<div class="muted">Job không có ứng viên nào.</div>';
+    }
+
+    async function dsDiscard(btn) {
+      if (!confirm('Xóa các ứng viên của job này? Giọng đã giữ vẫn còn trong Giọng của tôi.')) return;
+      const id = dsJobId;
+      const ok = await withBtn(btn, async () => {
+        await api(`/api/voice-design/jobs/${encodeURIComponent(id)}`, { method: 'DELETE' });
+        return true;
+      });
+      if (!ok || id !== dsJobId) return;
+      dsJobId = '';
+      try { localStorage.removeItem(DS_STORE); } catch (e) { /* bỏ qua */ }
+      document.getElementById('dsResults').innerHTML = '';
+      document.getElementById('dsStatus').textContent = 'Đã bỏ các ứng viên.';
+    }
+
+    async function dsKeep(v, c, btn) {
+      const name = document.getElementById(`dsKeep_${v}_${c}`).value.trim();
+      if (!name) return alert('Đặt tên cho giọng trước khi giữ.');
+      const ok = await withBtn(btn, async () => {
+        await api(`/api/voice-design/jobs/${encodeURIComponent(dsJobId)}/keep`, {
+          method: 'POST', headers: ST_JSON, body: JSON.stringify({ voice: v, candidate: c, name }),
+        });
+        return true;
+      });
+      if (!ok) return;
+      btn.textContent = '✓ Đã giữ';
+      btn.disabled = true;
+      document.getElementById('dsStatus').textContent = `Đã lưu "${name}" vào Giọng của tôi.`;
+      await refreshAllVoiceLists();
+    }
+
+    // Lối tắt từ tab 8: điền sẵn số giọng, tên và mô tả nhân vật, chuyển sang chế độ Auto
+    function dsOpenAuto(names, description) {
+      clearInterval(dsTimer);
+      document.getElementById('dsCount').value = names.length;
+      dsSetCount();
+      names.forEach((n, i) => { dsRows[i] = { ...dsNewRow(i), name: n }; });
+      dsRender();
+      dsSetMode('auto');
+      document.getElementById('dsDesc').value = description;
+      switchTab('voices');
+      document.getElementById('dsCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ===== Phân vai thủ công =====
+    let castData = null;
+    const castAudio = new Audio();
+
+    function openManualCast() {
+      if (!selectedMeta || !selectedStream) return alert('Vui lòng chọn phim và nguồn video TorBox!');
+      renderCastTarget();
+      switchTab('cast');
+    }
+
+    function renderCastTarget() {
+      const el = document.getElementById('castTarget');
+      if (!selectedMeta || !selectedStream) { el.textContent = 'Chưa chọn phim. Hãy chọn phim và nguồn ở tab 1.'; return; }
+      const ep = episodeLabel(currentTargetId);
+      el.innerHTML = `<div><strong>${escapeHtml(selectedMeta.name || currentTargetId)}</strong>
+        ${ep ? `<span class="badge">${ep}</span>` : ''}
+        <div class="muted">${escapeHtml(selectedStream.filename || selectedStream.name || '')}</div></div>`;
+    }
+
+    function fmtTime(ms) {
+      const t = Math.floor(ms / 1000);
+      return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+    }
+
+    async function loadCastCharacters(btn) {
+      if (!selectedMeta || !selectedStream) return alert('Vui lòng chọn phim và nguồn video TorBox ở tab 1!');
+      await withBtn(btn, loadCastCharactersInner);
+    }
+
+    async function loadCastCharactersInner() {
+      renderCastTarget();
+      const status = document.getElementById('castStatus');
+      status.textContent = 'Đang quét các bản SDH của SubSource/SubDL để tìm bản nhiều tên nhân vật nhất (có thể mất 10-20 giây)...';
+      document.getElementById('castTableWrap').innerHTML = '';
+      // Chốt phim, nguồn, worker và payload lúc lấy nhân vật: đoán người nói và tạo job dùng đúng bản này dù tab 1 đổi sau đó
+      const payload = buildJobPayload();
+      castData = null;
+      let data;
+      try {
+        data = await api('/api/characters', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+      } catch (err) {
+        status.textContent = err.message;
+        return;
+      }
+      castData = data;
+      castData.payload = payload;
+      castData.guesses = null;
+      const probed = (castData.probed || []).map(p => `${escapeHtml(p.label)} (${p.named} câu có tên)`).join(', ');
+      status.innerHTML = `SDH đã chọn: <strong>${escapeHtml(castData.sdh_label)}</strong>`
+        + (probed ? `<div class="muted">Đã quét nguồn free: ${probed}</div>` : '<div class="muted">Không có bản SDH free có tên, dùng bản tốt nhất theo cách chọn tự động.</div>');
+      const options = sel => voiceOptions(castData.voices, sel);
+      const nUnnamed = castData.unnamed_lines.length;
+      document.getElementById('castTableWrap').innerHTML = `
+        <div style="margin-top:10px;">
+          <span class="badge" style="background:#14532d; color:#86efac;">Có tên nhân vật: ${Number(castData.named_lines) || 0} câu</span>
+          <span class="badge" style="background:#7c2d12; color:#fed7aa;">Chưa rõ tên: ${nUnnamed} câu</span>
+          <span class="badge">Hiệu ứng / không lời: ${Number(castData.effect_lines) || 0}</span>
+        </div>
+        <div class="tbl-wrap"><table class="cast-table">
+          <tr><th>Nhân vật</th><th>Câu thoại mẫu</th><th>Giọng</th></tr>
+          ${castData.characters.map((c, i) => `
+            <tr>
+              <td><strong>${escapeHtml(c.name)}</strong><div class="muted">${c.gender === 'female' ? 'Nữ' : (c.gender === 'male' ? 'Nam' : 'Chưa rõ giới tính')} | ${c.lines} câu${c.remembered ? ' | 🧠 giọng đã nhớ' : ''}</div></td>
+              <td class="muted">${c.samples.map(escapeHtml).join('<br>')}</td>
+              <td>
+                <select id="castVoice${i}"><option value="">(Để AI tự chọn)</option>${options(c.voice)}</select>
+                <button class="btn secondary" style="margin-top:4px;" onclick="playCastVoice(${i})">▶ Nghe</button>
+              </td>
+            </tr>`).join('')}
+        </table></div>
+        <div class="card" style="background:#0f172a; margin-top:14px;">
+          <h4 style="margin-top:0;">Câu thoại chưa rõ người nói (${nUnnamed})</h4>
+          <div class="muted">Gemini đoán người nói theo mạch hội thoại. Câu chắc chắn (từ 85%) được gán luôn; câu chưa chắc để bạn chọn tay hoặc phó mặc Gemini (Director tự phân vai lúc tạo).</div>
+          <button class="btn" id="btnGuess" onclick="guessCastSpeakers(this)" ${nUnnamed ? '' : 'disabled'}>🤖 Gemini tự phân vai câu chưa rõ tên</button>
+          <div id="guessStatus" class="muted" style="margin-top:8px;"></div>
+          <div id="guessWrap"></div>
+        </div>
+        <label style="display:block; margin-top:14px;"><input type="checkbox" id="castSaveSeries" checked style="width:auto;"> Lưu giọng đã chọn cho cả bộ phim</label>
+        <button class="btn green" style="width:100%; margin-top:8px; padding:12px; font-weight:bold;" onclick="submitManualCast(this)">
+          🚀 Tạo thuyết minh với phân vai này
+        </button>`;
+    }
+
+    async function guessCastSpeakers(btn) {
+      const cd = castData;
+      if (!cd) return;
+      const status = document.getElementById('guessStatus');
+      status.textContent = `Gemini đang đọc ${cd.unnamed_lines.length} câu (có thể mất 30-90 giây)...`;
+      await withBtn(btn, async () => {
+        try {
+          const res = await api('/api/characters/guess', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...cd.payload, sdh_subtitle_url: cd.sdh_url }),
+          });
+          if (castData !== cd) return;
+          cd.guesses = res.guesses;
+          cd.threshold = res.confident_threshold;
+        } catch (err) {
+          if (castData === cd) status.textContent = err.message;
+          return;
+        }
+        renderGuesses();
+      });
+    }
+
+    function renderGuesses() {
+      const byI = Object.fromEntries(castData.unnamed_lines.map(u => [u.i, u]));
+      const sure = castData.guesses.filter(g => g.speaker && g.confidence >= castData.threshold);
+      const unsure = castData.guesses.filter(g => !(g.speaker && g.confidence >= castData.threshold));
+      document.getElementById('guessStatus').innerHTML =
+        `Gemini chắc chắn: <strong>${sure.length}</strong> câu (đã gán, sửa được) | Chưa chắc: <strong>${unsure.length}</strong> câu (mặc định phó mặc Gemini)`;
+      const names = castData.characters.map(c => c.name);
+      const row = (g, preset) => {
+        const u = byI[g.i] || { start_ms: 0, text: '' };
+        const hint = g.speaker ? `Gemini đoán: ${escapeHtml(g.speaker)} (${Math.round(g.confidence * 100)}%)` : 'Gemini không đoán được';
+        return `<tr>
+          <td class="muted">${fmtTime(u.start_ms)}</td>
+          <td>${escapeHtml(u.text)}<div class="muted">${hint}</div></td>
+          <td><select class="spkSel" data-i="${g.i}">
+            <option value="">(Phó mặc Gemini)</option>
+            ${names.map(n => `<option value="${escapeHtml(n)}" ${n === preset ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('')}
+          </select></td></tr>`;
+      };
+      document.getElementById('guessWrap').innerHTML = `
+        <details open style="margin-top:10px;">
+          <summary style="cursor:pointer;"><strong>Câu chưa chắc (${unsure.length})</strong></summary>
+          <div style="margin-top:6px;">
+            <button class="btn secondary" onclick="setUnsure(true)">Lấy theo gợi ý Gemini cho tất cả</button>
+            <button class="btn secondary" onclick="setUnsure(false)">Phó mặc Gemini tất cả</button>
+          </div>
+          <div class="tbl-wrap"><table class="cast-table" id="unsureTable"><tr><th>Thời điểm</th><th>Câu thoại</th><th>Người nói</th></tr>${unsure.map(g => row(g, '')).join('')}</table></div>
+        </details>
+        <details style="margin-top:10px;">
+          <summary style="cursor:pointer;"><strong>Câu Gemini chắc chắn (${sure.length})</strong></summary>
+          <div class="tbl-wrap"><table class="cast-table"><tr><th>Thời điểm</th><th>Câu thoại</th><th>Người nói</th></tr>${sure.map(g => row(g, g.speaker)).join('')}</table></div>
+        </details>`;
+    }
+
+    function setUnsure(useGuess) {
+      const byI = Object.fromEntries(castData.guesses.map(g => [g.i, g]));
+      document.querySelectorAll('#unsureTable .spkSel').forEach(sel => {
+        sel.value = useGuess ? (byI[sel.dataset.i]?.speaker || '') : '';
+      });
+    }
+
+    // Đồng bộ nhóm "Giọng của tôi" (thêm/xóa/đổi tên) trong các ô chọn giọng của bảng phân vai đang mở.
+    // Bảng v8 không dùng được giọng my_* (OmniVoice) nên bỏ qua.
+    function castAddVoices(voices) {
+      if (!castData || castData.engine === 'v8') return;
+      const mine = voices.filter(v => v.id.startsWith('my_'));
+      castData.voices = [...castData.voices.filter(v => !v.id.startsWith('my_')), ...mine];
+      document.querySelectorAll('select[id^="castVoice"]').forEach(sel => {
+        const cur = sel.value;
+        let g = sel.querySelector('optgroup[label="Giọng của tôi"]');
+        if (!g) { g = document.createElement('optgroup'); g.label = 'Giọng của tôi'; sel.appendChild(g); }
+        g.innerHTML = mine.map(v => `<option value="${escapeHtml(v.id)}">${escapeHtml(v.name)} (${escapeHtml(v.id)})</option>`).join('');
+        if (!mine.length) g.remove();
+        sel.value = cur;
+        if (sel.value !== cur) sel.value = ''; // giọng vừa bị xóa: để AI tự chọn
+      });
+    }
+
+    // Nghe thử clip mẫu: v8 lấy từ kho động 48k trên máy (giọng gốc VieNeu không có clip), v9 từ kho OmniVoice
+    function playVoiceSample(audio, id, emotion, v8) {
+      if (!id) return alert('Chưa chọn giọng.');
+      if (!v8 && id.startsWith('tre_em')) return alert('Giọng trẻ em được tạo bằng mô tả giọng, không có clip mẫu.');
+      audio.src = `/api/voice-bank/${encodeURIComponent(id)}/${encodeURIComponent(emotion)}${v8 ? '?engine=v8' : ''}`;
+      audio.play().catch(() => alert(v8 ? 'Giọng này không có clip mẫu trên máy: giọng gốc VieNeu (Hải Đăng, Mai Anh, Trúc Ly...) nằm sẵn trong mô hình trên Colab.' : 'Không phát được clip mẫu của giọng này.'));
+    }
+
+    function playCastVoice(i) {
+      playVoiceSample(castAudio, document.getElementById(`castVoice${i}`).value, 'normal', castData?.engine === 'v8');
+    }
+
+    async function submitManualCast(btn) {
+      if (!castData) return;
+      const speakerMap = {};
+      castData.characters.forEach((c, i) => {
+        const v = document.getElementById(`castVoice${i}`).value;
+        if (v && !(c.remembered && v === c.voice)) speakerMap[c.name] = v; // giọng đã nhớ không đổi: không khóa lại
+      });
+      const overrides = {};
+      document.querySelectorAll('.spkSel').forEach(sel => { if (sel.value) overrides[sel.dataset.i] = sel.value; });
+      await withBtn(btn, () => postJob({
+        ...castData.payload,
+        narration_mode: 'cast',
+        multi_voice_mode: 'presets',
+        speaker_map: speakerMap,
+        sdh_subtitle_url: castData.sdh_url,
+        sdh_speaker_overrides: overrides,
+        save_cast_to_series: document.getElementById('castSaveSeries')?.checked ?? true,
+      }));
+    }
+
+    // ===== Báo cáo phân vai của job (tab 2) =====
+    // Giữ ở ngoài để không mất bảng đang mở khi danh sách job vẽ lại mỗi 4 giây
+    const castReports = new Map(); // job_id -> báo cáo | { error }
+    const CAST_SRC_VI = { series: 'Bộ nhớ', bible: 'Gemini', manual: 'Thủ công', guard: 'Chặn trẻ em' };
+    const genderVi = g => (g === 'female' ? 'Nữ' : (g === 'male' ? 'Nam' : ''));
+
+    function castReportHtml(id) {
+      const r = castReports.get(id);
+      if (!r) return '';
+      if (r.error) return `<div class="muted" style="margin-top:8px;">${escapeHtml(r.error)}</div>`;
+      const ages = { child: 'Trẻ em', teen: 'Thiếu niên', adult: 'Người lớn', elder: 'Người già' };
+      return `<div style="margin-top:8px;">
+        <span class="badge">Nam: ${escapeHtml(r.male_lines ?? 0)} câu</span>
+        <span class="badge">Nữ: ${escapeHtml(r.female_lines ?? 0)} câu</span>
+        ${r.series_id ? `<span class="badge">${escapeHtml(r.series_id)}${r.episode ? ' ' + escapeHtml(r.episode) : ''}</span>` : ''}
+        <div class="tbl-wrap"><table class="cast-table">
+          <tr><th>Nhân vật</th><th>Giọng</th><th>Giới tính</th><th>Tuổi</th><th>Số câu</th><th>Nguồn</th></tr>
+          ${(r.characters || []).map(c => `<tr>
+            <td><strong>${escapeHtml(c.name)}</strong></td>
+            <td>${escapeHtml(c.voice_name || c.voice_id)} <span class="muted">(${escapeHtml(c.voice_id)})</span></td>
+            <td>${escapeHtml(genderVi(c.gender))}</td>
+            <td>${escapeHtml(ages[c.age_group] || c.age_group || '')}</td>
+            <td>${escapeHtml(c.lines ?? 0)}</td>
+            <td>${escapeHtml(CAST_SRC_VI[c.source] || c.source || '')}</td></tr>`).join('')}
+        </table></div>
+        ${(r.notes || []).length ? `<div class="muted" style="margin-top:6px;">${r.notes.map(escapeHtml).join('<br>')}</div>` : ''}
+      </div>`;
+    }
+
+    async function toggleCastReport(id) {
+      if (castReports.has(id)) castReports.delete(id);
+      else {
+        try {
+          const res = await fetch(`/api/jobs/${encodeURIComponent(id)}/cast`);
+          castReports.set(id, res.status === 404
+            ? { error: 'Job này không có báo cáo phân vai (chế độ thuyết minh hoặc chạy trước khi có tính năng)' }
+            : (res.ok ? await res.json() : { error: `Lỗi tải báo cáo (${res.status})` }));
+        } catch (e) {
+          castReports.set(id, { error: e.message });
+        }
+      }
+      const box = document.querySelector(`[data-cast="${CSS.escape(id)}"]`);
+      if (box) box.innerHTML = castReportHtml(id);
+    }
+
+    // ===== Giọng theo bộ phim (tab 7) =====
+    let scCast = null; // { series_id, title, characters, _new }
+    let scVoices = []; // giọng của engine đang chọn (v8 hoặc v9)
+    const scEng = () => document.getElementById('scEngine').value;
+    const scQ = () => `?engine=${encodeURIComponent(scEng())}`;
+    function scVoiceOptions(sel) {
+      let html = voiceOptions(scVoices, sel);
+      if (sel && !scVoices.some(v => v.id === sel)) html += `<option value="${escapeHtml(sel)}" selected>${escapeHtml(sel)}</option>`;
+      return html;
+    }
+    const scKeyOf = id => { const k = String(id || '').split(':')[0]; return /^tt\d{5,10}$/.test(k) ? k : ''; };
+    let scDirty = false; // bảng #scTable có ô đã sửa chưa lưu
+    let scReqSeq = 0; // phản hồi của lượt tải cũ (đổi phim/engine nhanh) bị bỏ
+    let scEngPrev = 'v8';
+    const scConfirmDiscard = () => !scDirty || confirm('Bảng "Giọng theo bộ phim" có thay đổi chưa lưu. Bỏ các thay đổi đó?');
+
+    function scEngineChange(sel) {
+      if (!scConfirmDiscard()) { sel.value = scEngPrev; return; }
+      scEngPrev = sel.value;
+      scCast = null;
+      scDirty = false;
+      scRefresh(true);
+    }
+
+    function scSeriesChange(sel) {
+      if (!scConfirmDiscard()) { sel.value = scCast?.series_id || ''; return; }
+      scDirty = false;
+      scLoad(sel.value);
+    }
+
+    async function scRefresh(force = false) {
+      const seq = ++scReqSeq;
+      const cur = scKeyOf(currentTargetId);
+      let list = [];
+      let voices = scVoices;
+      try {
+        const d = await api(`/api/series-cast${scQ()}`);
+        list = d.series || [];
+        voices = d.voices || [];
+      } catch (e) { if (seq === scReqSeq) document.getElementById('scStatus').textContent = e.message; }
+      if (seq !== scReqSeq) return;
+      scVoices = voices;
+      const sel = document.getElementById('scSeries');
+      const opts = [];
+      if (cur && !list.some(s => s.series_id === cur)) opts.push([cur, `Phim đang chọn: ${selectedMeta?.name || cur} (${cur}) - chưa nhớ giọng`]);
+      list.forEach(s => opts.push([s.series_id, `${s.series_id === cur ? 'Phim đang chọn: ' : ''}${s.title || s.series_id} (${s.series_id}) - ${Array.isArray(s.characters) ? s.characters.length : (s.characters ?? 0)} nhân vật`]));
+      if (scCast && !opts.some(([v]) => v === scCast.series_id)) opts.push([scCast.series_id, `${scCast.title || scCast.series_id} (${scCast.series_id})`]);
+      const want = force ? (scCast?.series_id || cur) : (cur || scCast?.series_id || '');
+      sel.innerHTML = opts.length
+        ? opts.map(([v, l]) => `<option value="${escapeHtml(v)}">${escapeHtml(l)}</option>`).join('')
+        : '<option value="">(Chưa có bộ phim nào được nhớ giọng)</option>';
+      if (want && opts.some(([v]) => v === want)) sel.value = want;
+      // Không tải lại bảng đang sửa dở khi chỉ chuyển tab qua lại
+      if (sel.value && (force || sel.value !== scCast?.series_id)) {
+        if (!scConfirmDiscard()) { sel.value = scCast.series_id; return; }
+        scDirty = false;
+        await scLoad(sel.value);
+      } else if (!sel.value) { scCast = null; scDirty = false; document.getElementById('scWrap').innerHTML = ''; }
+    }
+
+    async function scLoad(id) {
+      const status = document.getElementById('scStatus');
+      if (!id) return;
+      const seq = ++scReqSeq;
+      let cast;
+      try {
+        const res = await fetch(`/api/series-cast/${encodeURIComponent(id)}${scQ()}`);
+        if (res.status === 404) {
+          cast = { series_id: id, title: id === scKeyOf(currentTargetId) ? (selectedMeta?.name || '') : '', characters: [], _new: true };
+        } else {
+          const data = await res.json().catch(() => { throw new Error(`Lỗi máy chủ (${res.status})`); });
+          if (!res.ok) throw new Error(data.detail || 'Lỗi API');
+          cast = data.cast;
+          cast.characters.forEach(c => { c._orig = c.name; });
+        }
+      } catch (e) {
+        if (seq === scReqSeq) {
+          status.textContent = e.message;
+          document.getElementById('scSeries').value = scCast?.series_id || '';  // giữ ô chọn khớp bảng đang hiện
+        }
+        return;
+      }
+      if (seq !== scReqSeq) return;
+      scCast = cast;
+      scDirty = false;
+      status.textContent = scCast._new ? 'Bộ này chưa nhớ giọng nào. Tạo job phân vai (tab 1 hoặc bảng trên) để máy tự ghi nhớ.' : '';
+      scRender();
+    }
+
+    function scRender() {
+      const ages = { child: 'Trẻ em', teen: 'Thiếu niên', adult: 'Người lớn', elder: 'Người già' };
+      const opt = (map, v) => Object.entries(map).map(([k, l]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${l}</option>`).join('');
+      const chars = scCast.characters || [];
+      document.getElementById('scWrap').innerHTML = `
+        <div style="margin-top:8px;"><strong>${escapeHtml(scCast.title || scCast.series_id)}</strong> <span class="badge">${escapeHtml(scCast.series_id)}</span></div>
+        ${chars.length ? `<div class="tbl-wrap"><table class="cast-table" id="scTable">
+          <tr><th>Tên</th><th>Biệt danh</th><th>Giới tính</th><th>Tuổi</th><th>Giọng</th><th>Khóa</th><th>Số câu</th><th>Các tập</th><th></th></tr>
+          ${chars.map((c, i) => `<tr data-i="${i}">
+            <td><input class="scName" value="${escapeHtml(c.name)}" style="min-width:110px;"></td>
+            <td><input class="scAlias" value="${escapeHtml((c.aliases || []).join(', '))}" placeholder="cách nhau bằng dấu phẩy" style="min-width:110px;"></td>
+            <td><select class="scGender" style="min-width:0;">${opt({ male: 'Nam', female: 'Nữ' }, c.gender)}</select></td>
+            <td><select class="scAge" style="min-width:0;">${opt(ages, c.age_group)}</select></td>
+            <td><select class="scVoice" onchange="this.closest('tr').querySelector('.scLock').checked = true">${scVoiceOptions(c.voice_id)}</select>
+              <button class="btn secondary" style="margin-top:4px;" onclick="scPlay(${i})">▶ Nghe</button></td>
+            <td><input type="checkbox" class="scLock" style="width:auto;" ${c.locked ? 'checked' : ''}></td>
+            <td>${escapeHtml(c.lines_total ?? 0)}</td>
+            <td class="muted">${escapeHtml((c.episodes || []).join(', '))}</td>
+            <td><button class="btn danger" onclick="scDelChar(${i}, this)">Xóa</button></td></tr>`).join('')}
+        </table></div>` : '<div class="muted" style="margin-top:6px;">Chưa có nhân vật nào.</div>'}
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          ${chars.length ? '<button class="btn green" onclick="scSave(this)">Lưu</button>' : ''}
+          ${scCast._new ? '' : '<button class="btn danger" onclick="scForget(this)">Quên cả bộ</button>'}
+        </div>`;
+    }
+
+    // Đọc lại các ô đang sửa vào scCast (giữ trường khác như updated_at)
+    function scReadRows() {
+      document.querySelectorAll('#scTable tr[data-i]').forEach(tr => {
+        const c = scCast.characters[+tr.dataset.i];
+        c.name = tr.querySelector('.scName').value.trim();
+        c.aliases = tr.querySelector('.scAlias').value.split(',').map(a => a.trim()).filter(Boolean);
+        c.gender = tr.querySelector('.scGender').value;
+        c.age_group = tr.querySelector('.scAge').value;
+        c.voice_id = tr.querySelector('.scVoice').value;
+        c.locked = tr.querySelector('.scLock').checked;
+      });
+    }
+
+    function scPlay(i) {
+      playVoiceSample(castAudio, document.querySelector(`#scTable tr[data-i="${i}"] .scVoice`).value, 'normal', scEng() === 'v8');
+    }
+
+    async function scSave(btn) {
+      scReadRows();
+      if (scCast.characters.some(c => !c.name)) return alert('Tên nhân vật không được để trống.');
+      btn.disabled = true;
+      try {
+        const data = await api(`/api/series-cast/${encodeURIComponent(scCast.series_id)}${scQ()}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title: scCast.title || '', characters: scCast.characters.map(({ _orig, ...c }) => c) }),
+        });
+        scCast = data.cast || { ...scCast, _new: false };
+        scCast.characters.forEach(c => { c._orig = c.name; });
+        scDirty = false;
+        scRender();
+        document.getElementById('scStatus').textContent = 'Đã lưu giọng cho bộ phim.';
+      } catch (e) {
+        alert(e.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function scDelChar(i, btn) {
+      scReadRows();
+      const cast = scCast;
+      const c = cast.characters[i];
+      if (!confirm(`Xóa nhân vật "${c.name}" khỏi bộ nhớ giọng?`)) return;
+      const ok = await withBtn(btn, async () => {
+        // Xóa theo tên đã lưu trên máy chủ (ô tên có thể đang sửa dở)
+        if (c._orig) await api(`/api/series-cast/${encodeURIComponent(cast.series_id)}/characters/${encodeURIComponent(c._orig)}${scQ()}`, { method: 'DELETE' });
+        return true;
+      });
+      if (!ok || scCast !== cast) return;
+      cast.characters.splice(cast.characters.indexOf(c), 1);
+      scRender();
+    }
+
+    async function scForget(btn) {
+      if (!scCast || !confirm(`Quên toàn bộ giọng đã nhớ của "${scCast.title || scCast.series_id}"? Không hoàn tác được.`)) return;
+      const ok = await withBtn(btn, async () => {
+        await api(`/api/series-cast/${encodeURIComponent(scCast.series_id)}${scQ()}`, { method: 'DELETE' });
+        return true;
+      });
+      if (!ok) return;
+      scCast = null;
+      scDirty = false;
+      document.getElementById('scWrap').innerHTML = '';
+      await scRefresh();
+    }
+
+    // ===== Phòng thu truyện (tab 8) =====
+    const ST_PAGE = 200;
+    const ST_JSON = { 'Content-Type': 'application/json' };
+    const ST_PACE_VI = { very_slow: 'Rất chậm', slow: 'Chậm', normal: 'Vừa', fast: 'Nhanh', very_fast: 'Rất nhanh' };
+    const ST_AGE_VI = { child: 'Trẻ em', teen: 'Thiếu niên', adult: 'Người lớn', elder: 'Người già' };
+    const ST_KIND_VI = { story: 'Truyện', podcast: 'Podcast', quick: 'Đọc nhanh' };
+    const ST_MODES = {
+      compose: [['llm', '🎭 Phân vai bằng Gemini']],
+      existing: [['llm', '🎭 Phân vai bằng Gemini'], ['quick', '⚡ Đọc nhanh 1 giọng']],
+      tagged: [['tagged', '🏷️ Tạo kịch bản từ thẻ']],
+      podcast: [['podcast', '🎙️ Viết podcast bằng Gemini']],
+      quick: [['quick', '⚡ Tạo kịch bản đọc nhanh']],
+    };
+    const stItem = x => (typeof x === 'string' ? { id: x, label: x } : { ...x, label: x.label || x.name || x.id });
+    let stOpts = {
+      emotions: [['neutral', 'Trung tính'], ['joy', 'Vui'], ['sadness', 'Buồn'], ['anger', 'Giận'], ['fear', 'Sợ'],
+        ['surprise', 'Ngạc nhiên'], ['affection', 'Trìu mến'], ['despair', 'Tuyệt vọng'], ['disgust', 'Ghê tởm']]
+        .map(([id, label]) => ({ id, label })),
+      paces: Object.entries(ST_PACE_VI).map(([id, label]) => ({ id, label })),
+      voices: [], // giọng OmniVoice v9 (có cả Giọng của tôi my_*)
+      v8Voices: [], // giọng VieNeu v8
+      narrator: 'Người dẫn truyện',
+    };
+    // Khớp giá trị mặc định của StorySettings ở backend: truyện mới không kế thừa cài đặt truyện đang mở
+    const ST_DEFAULT_SETTINGS = {
+      tts_engine: 'vieneu_48k', narrator_voice: 'ly', emotion_mode: 'full', speed: 1, line_pause_ms: 350,
+      paragraph_pause_ms: 900, chapter_pause_ms: 2000, pronunciations: {}, bgm_volume: 0.15,
+      export_formats: ['mp3'], publish_to_library: true,
+    };
+    let stStories = [];
+    let stCur = null; // { story, clips: {line_id: bool} }
+    let stPage = 0;
+    let stSaveTimer = null;
+    let stEditSeq = 0;
+    let stSavedSeq = 0;
+    let stJobId = '';
+    let stScript = null; // { sid, jobId, info } khi Gemini đang phân vai nền
+    const stSel = new Set(); // id câu đã tích để đọc lại
+    const stAudio = new Audio();
+    const stEl = id => document.getElementById(id);
+    const stId = () => encodeURIComponent(stCur.story.id);
+
+    async function loadStoryOptions() {
+      try {
+        const d = await api('/api/story-options');
+        if (d.emotions?.length) stOpts.emotions = d.emotions.map(stItem);
+        if (d.paces?.length) stOpts.paces = d.paces.map(stItem).map(p => ({ ...p, label: ST_PACE_VI[p.id] || p.label }));
+        stOpts.voices = d.voices || [];
+        stOpts.v8Voices = d.v8_voices || [];
+        stOpts.narrator = d.narrator || stOpts.narrator;
+      } catch (e) {
+        console.warn('Không tải được tùy chọn truyện', e);
+      }
+      stEl('stTagEmos').textContent = stOpts.emotions.map(e => e.label).join(', ');
+      if (stCur) { stRenderChars(); stRenderFilters(); stRenderScript(); }
+    }
+
+    // Khóa nút trong tab khi gọi việc lâu (LLM 1-3 phút), hiện số giây đã chờ
+    async function stBusy(msg, fn) {
+      const box = stEl('stBusy');
+      const btns = [...document.querySelectorAll('#tab-story button')].filter(b => !b.disabled);
+      btns.forEach(b => { b.disabled = true; });
+      const t0 = Date.now();
+      let prog = '';
+      const tick = () => { box.textContent = `⏳ ${msg} (${Math.round((Date.now() - t0) / 1000)} giây)${prog}`; };
+      tick();
+      box.style.display = 'block';
+      const timer = setInterval(tick, 1000);
+      // Lượt Gemini dựng kịch bản: hỏi tiến độ từng khối
+      const poll = setInterval(async () => {
+        try {
+          const p = await api('/api/story-scripting');
+          prog = p.active && p.total ? ` - khối ${p.done}/${p.total}` : '';
+        } catch (e) { /* bỏ qua */ }
+      }, 3000);
+      try {
+        return await fn();
+      } catch (e) {
+        alert(e.message);
+      } finally {
+        clearInterval(timer);
+        clearInterval(poll);
+        box.style.display = 'none';
+        btns.forEach(b => { b.disabled = false; });
+        if (stCur) stRenderSel(); // nút "Đọc lại các câu đã chọn" bật/tắt theo lựa chọn hiện tại
+      }
+    }
+
+    // ----- Danh sách truyện -----
+    async function refreshStoryList() {
+      try {
+        stStories = (await api('/api/stories')).stories || [];
+      } catch (e) {
+        stEl('stList').innerHTML = `<div class="muted">Không tải được danh sách truyện: ${escapeHtml(e.message)}</div>`;
+        return;
+      }
+      stRenderList();
+    }
+
+    function stRenderList() {
+      const el = stEl('stList');
+      if (!stStories.length) { el.innerHTML = '<div class="muted">Chưa có truyện nào. Chọn cách tạo truyện ở mục 1 bên dưới.</div>'; return; }
+      el.innerHTML = stStories.map(s => `
+        <div class="list-item ${stCur && stCur.story.id === s.id ? 'selected' : ''}">
+          <div>
+            <strong>${escapeHtml(s.title)}</strong>
+            <span class="badge">${escapeHtml(ST_KIND_VI[s.kind] || s.kind)}</span>
+            <span class="badge">${Number(s.lines) || 0} câu</span>
+            <span class="badge">${Number(s.characters) || 0} nhân vật</span>
+            ${s.duration_sec ? `<span class="badge">${fmtTime(s.duration_sec * 1000)}</span>` : ''}
+            ${s.has_outputs ? '<span class="badge st-ok">Đã xuất audio</span>' : ''}
+            <div class="muted">Sửa lúc ${escapeHtml(new Date(s.updated_at).toLocaleString('vi-VN'))}</div>
+          </div>
+          <div>
+            <button class="btn secondary" onclick="stOpen('${escapeHtml(s.id)}')">Mở</button>
+            <button class="btn danger" onclick="stDelete('${escapeHtml(s.id)}')">Xóa</button>
+          </div>
+        </div>`).join('');
+    }
+
+    async function stLoad(id) {
+      const d = await api(`/api/stories/${encodeURIComponent(id)}`);
+      clearTimeout(stSaveTimer);
+      if (!stCur || stCur.story.id !== id) stSel.clear();
+      stCur = { story: d.story, clips: d.clips || {} };
+      stEditSeq = stSavedSeq = 0;
+      stPage = 0;
+      stJobId = '';
+      stEl('stFiltCh').value = '';
+      stEl('stFiltSpk').value = '';
+      stEl('stTitle').value = d.story.title || '';
+      stEl('stText').value = d.story.source_text || '';
+      stEl('stJobState').textContent = '';
+      stFillSettings();
+      stRenderAll();
+      stEl('stEditor').style.display = '';
+      stSaveState('Đã lưu.');
+      stRenderList();
+      if (d.scripting) stWatchScript(id, d.scripting.job_id, d.scripting);
+      else if (stScript && stScript.sid !== id) stStopScript();
+      stRenderScriptLock();
+    }
+
+    // ----- Phân vai chạy nền (job kind=script): khóa sửa, hỏi tiến độ mỗi 2 giây, xong thì nạp lại -----
+    function stWatchScript(sid, jobId, info) {
+      if (stScript && stScript.sid === sid) {
+        stScript.jobId = jobId || stScript.jobId;
+        stScript.info = info || stScript.info;
+      } else {
+        stStopScript();
+        stScript = { sid, jobId, info: info || null, timer: setInterval(stPollScript, 2000) };
+      }
+      stRenderScriptLock();
+    }
+
+    function stStopScript() {
+      if (stScript) clearInterval(stScript.timer);
+      stScript = null;
+      stRenderScriptLock();
+    }
+
+    const stScripting = () => !!(stScript && stCur && stScript.sid === stCur.story.id);
+
+    function stRenderScriptLock() {
+      const on = stScripting();
+      const i = on ? stScript.info || {} : {};
+      stEl('stEditLock').disabled = on;
+      const note = stEl('stScriptingNote');
+      note.style.display = on ? '' : 'none';
+      note.textContent = on ? `⏳ Gemini đang phân vai${i.total ? ` - khối ${i.done}/${i.total}` : ''}${i.message ? ': ' + i.message : ''}. Truyện tạm khóa sửa, xong sẽ tự nạp lại (tiến độ cũng ở tab 2).` : '';
+    }
+
+    async function stPollScript() {
+      const w = stScript;
+      if (!w || w.busy) return;
+      w.busy = true;
+      try {
+        const d = await api(`/api/stories/${encodeURIComponent(w.sid)}`);
+        if (stScript !== w) return;
+        if (d.scripting) {
+          w.jobId = d.scripting.job_id || w.jobId;
+          w.info = d.scripting;
+          return stRenderScriptLock();
+        }
+        // Chưa thấy tiến độ: job có thể còn đang chờ lượt
+        const job = w.jobId ? (await api(`/api/jobs/${encodeURIComponent(w.jobId)}`)).job : null;
+        if (stScript !== w) return;
+        if (job && !isJobDone(job)) return;
+        stStopScript();
+        if (stCur && stCur.story.id === w.sid) await stLoad(w.sid);
+        refreshStoryList();
+        if (job && job.status === 'completed') stShowNotes((job.notes || (job.logs || []).filter(l => l.startsWith('Lưu ý: '))).map(l => l.slice(7)));
+        if (job && job.status === 'failed') alert('Phân vai bằng Gemini không xong: ' + (job.error || 'lỗi không rõ') + '\nTruyện giữ kịch bản đọc nhanh tạm thời; có thể bấm "Làm lại kịch bản".');
+      } catch (e) {
+        console.warn('Không hỏi được tiến độ phân vai', e);
+      } finally {
+        w.busy = false;
+      }
+    }
+
+    // Trước khi rời truyện đang mở: lưu nốt; lưu lỗi thì hỏi có bỏ thay đổi không
+    async function stLeaveOk() {
+      return (await stFlushSave()) || confirm('Không lưu được thay đổi của truyện đang mở. Bỏ các thay đổi chưa lưu?');
+    }
+
+    async function stOpen(id) {
+      if (!(await stLeaveOk())) return;
+      await stBusy('Đang mở truyện', () => stLoad(id));
+    }
+
+    async function stNew() {
+      if (!(await stLeaveOk())) return;
+      stClose();
+      ['stTitle', 'stText'].forEach(id => { stEl(id).value = ''; });
+      ['stGenSummary', 'stExtractInfo'].forEach(id => { stEl(id).textContent = ''; });
+      stSetMode('compose');
+      stRenderList();
+      stEl('stSourceCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Đóng truyện đang mở và đưa các ô cài đặt về mặc định
+    function stClose() {
+      clearTimeout(stSaveTimer);
+      stCur = null;
+      stJobId = '';
+      stSel.clear();
+      stEditSeq = stSavedSeq = 0;
+      stStopScript();
+      stEl('stEditor').style.display = 'none';
+      stFillSettings(ST_DEFAULT_SETTINGS);
+      stEl('stForce').checked = false;
+      stEl('stJobState').textContent = '';
+      stEl('stOutputs').innerHTML = '';
+      stRenderSrcNote();
+    }
+
+    async function stDelete(id) {
+      const s = stStories.find(x => x.id === id);
+      if (!confirm(`Xóa truyện "${s ? s.title : id}"? Kịch bản, clip đã đọc và file đã xuất sẽ bị xóa vĩnh viễn (mục trong Kho phim vẫn giữ).`)) return;
+      try {
+        await api(`/api/stories/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      } catch (e) {
+        return alert('Không xóa được truyện: ' + e.message);
+      }
+      if (stCur && stCur.story.id === id) stClose();
+      refreshStoryList();
+    }
+
+    // ----- Nguồn truyện -----
+    function stSetMode(m) {
+      document.querySelectorAll('#stModes button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+      document.querySelectorAll('#tab-story .st-panel').forEach(p => { p.style.display = p.dataset.mode === m ? '' : 'none'; });
+      stEl('stSrcActions').innerHTML = ST_MODES[m].map(([mode, label]) =>
+        `<button class="btn green" onclick="stCreate('${mode}')">${label}</button>`).join(' ');
+    }
+
+    function stRenderSrcNote() {
+      stEl('stSrcNote').textContent = stCur
+        ? `Đang mở "${stCur.story.title}". Tạo kịch bản ở mục này sẽ lưu thành một truyện MỚI; để làm lại kịch bản truyện đang mở, dùng nút "Làm lại kịch bản" ở mục 3.`
+        : 'Chọn cách tạo truyện, nhập văn bản rồi bấm nút tạo kịch bản bên dưới.';
+    }
+
+    const stClampInt = (id, lo, hi, def) => Math.min(hi, Math.max(lo, parseInt(stEl(id).value, 10) || def));
+
+    async function stGenerate() {
+      const premise = stEl('bfPremise').value.trim();
+      if (!premise) return alert('Hãy nhập ý tưởng / cốt truyện.');
+      const brief = {
+        premise,
+        genre: stEl('bfGenre').value.trim(),
+        audience: stEl('bfAudience').value,
+        minutes: stClampInt('bfMinutes', 1, 60, 5),
+        num_characters: stClampInt('bfChars', 1, 12, 3),
+        style: stEl('bfStyle').value.trim(),
+        moral: stEl('bfMoral').value.trim(),
+        chapters: stClampInt('bfChapters', 1, 10, 1),
+      };
+      await stBusy('Gemini đang viết truyện (dàn ý rồi từng chương), có thể mất 1-3 phút', async () => {
+        const d = await api('/api/stories/generate', { method: 'POST', headers: ST_JSON, body: JSON.stringify(brief) });
+        stEl('stTitle').value = d.title || '';
+        stEl('stText').value = d.text || '';
+        stEl('stGenSummary').textContent = d.summary ? 'Tóm tắt: ' + d.summary : '';
+      });
+    }
+
+    async function stExtract(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('file', file);
+      await stBusy('Đang đọc file', async () => {
+        const d = await api('/api/stories/extract', { method: 'POST', body: fd });
+        stEl('stText').value = d.text || '';
+        if (!stEl('stTitle').value.trim()) stEl('stTitle').value = file.name.replace(/\.[^.]+$/, '');
+        stEl('stExtractInfo').textContent = `Đã đọc ${(d.text || '').length} ký tự, ${(d.chapters || []).length} chương.`;
+      });
+      input.value = '';
+    }
+
+    async function stCreate(mode) {
+      const text = stEl('stText').value.trim();
+      if (!text) return alert('Chưa có văn bản. Hãy dán, tải file hoặc sáng tác trước.');
+      const title = stEl('stTitle').value.trim() || 'Truyện chưa đặt tên';
+      const msg = mode === 'podcast' || mode === 'llm' ? 'Đang tạo truyện và gửi việc phân vai cho Gemini' : 'Đang tạo kịch bản';
+      if (!(await stLeaveOk())) return;
+      await stBusy(msg, async () => {
+        const d = await api('/api/stories', {
+          method: 'POST',
+          headers: ST_JSON,
+          body: JSON.stringify({
+            title, mode, text,
+            settings: { ...ST_DEFAULT_SETTINGS },
+            podcast_minutes: stClampInt('stPodMin', 1, 60, 5),
+          }),
+        });
+        await stLoad(d.story.id);
+        if (d.job) stWatchScript(d.story.id, d.job.id);
+        refreshStoryList();
+        stShowNotes(d.notes);
+      });
+    }
+
+    function stShowNotes(notes) {
+      if (notes && notes.length) alert('Lưu ý:\n' + notes.slice(0, 15).join('\n') + (notes.length > 15 ? `\n... (${notes.length} ghi chú)` : ''));
+    }
+
+    // ----- Nhân vật và giọng -----
+    // Nhóm Nam / Nữ / Trẻ em / Giọng của tôi (id my_...), bỏ nhóm rỗng
+    function voiceOptions(voices, sel) {
+      const kid = v => v.id.startsWith('tre_em') || /child/i.test(v.id);
+      const mine = v => v.id.startsWith('my_');
+      const groups = [['Nam', v => v.gender === 'male' && !kid(v) && !mine(v)], ['Nữ', v => v.gender === 'female' && !kid(v) && !mine(v)], ['Trẻ em', kid], ['Giọng của tôi', mine]];
+      return groups.map(([label, f]) => [label, voices.filter(f)]).filter(([, list]) => list.length)
+        .map(([label, list]) => `<optgroup label="${label}">${list
+          .map(v => `<option value="${escapeHtml(v.id)}" ${v.id === sel ? 'selected' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.id)})</option>`).join('')}</optgroup>`).join('');
+    }
+
+    // Danh sách giọng theo động cơ đọc của truyện: VieNeu dùng giọng v8, OmniVoice dùng giọng v9 + Giọng của tôi
+    const stIsV9 = () => (stCur ? stCur.story.settings.tts_engine : stEl('stTtsEngine').value) === 'omnivoice_v9';
+    function stVoiceOptions(sel) {
+      const voices = stIsV9() ? stOpts.voices : stOpts.v8Voices;
+      let html = voiceOptions(voices, sel);
+      // Giọng không thuộc engine hiện tại vẫn hiện nguyên để không mất lựa chọn
+      if (sel && !voices.some(v => v.id === sel)) html += `<option value="${escapeHtml(sel)}" selected>${escapeHtml(sel)}</option>`;
+      return html;
+    }
+
+    const stEmoPicker = key => `<select id="stVEmo_${key}" style="width:auto; min-width:0;">${Object.entries(EMO_VI)
+      .map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>`;
+
+    function stRenderChars() {
+      const s = stCur.story;
+      const sel = (i, f, entries, cur) => `<select data-ci="${i}" data-cf="${f}">${entries
+        .map(([k, v]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${v}</option>`).join('')}</select>`;
+      stEl('stCharsWrap').innerHTML = `<div class="tbl-wrap"><table class="cast-table story-table">
+        <tr><th title="Chọn để tạo giọng">Chọn</th><th>Nhân vật</th><th>Giới tính</th><th>Tuổi</th><th>Mô tả</th><th>Giọng</th><th>Nghe thử</th><th></th></tr>
+        <tr>
+          <td></td>
+          <td><strong>${escapeHtml(stOpts.narrator)}</strong></td>
+          <td colspan="3" class="muted">Đọc toàn bộ lời dẫn truyện</td>
+          <td><select data-ci="narrator" data-cf="voice_id">${stVoiceOptions(s.settings.narrator_voice)}</select></td>
+          <td style="white-space:nowrap;">${stEmoPicker('n')} <button class="btn secondary" onclick="stPlayVoice('n')">▶</button></td>
+          <td></td>
+        </tr>
+        ${s.characters.map((c, i) => `<tr>
+          <td><input type="checkbox" class="st-csel" data-i="${i}" style="width:auto;" title="Chọn để tạo giọng" /></td>
+          <td><input type="text" value="${escapeHtml(c.name)}" data-ci="${i}" data-cf="name" style="min-width:140px;" /></td>
+          <td>${sel(i, 'gender', [['male', 'Nam'], ['female', 'Nữ']], c.gender)}</td>
+          <td>${sel(i, 'age_group', Object.entries(ST_AGE_VI), c.age_group)}</td>
+          <td><input type="text" value="${escapeHtml(c.description)}" data-ci="${i}" data-cf="description" style="min-width:200px;" /></td>
+          <td><select data-ci="${i}" data-cf="voice_id"><option value="">(Tự chọn khi đọc)</option>${stVoiceOptions(c.voice_id)}</select></td>
+          <td style="white-space:nowrap;">${stEmoPicker(i)} <button class="btn secondary" onclick="stPlayVoice(${i})">▶</button></td>
+          <td><button class="btn danger" onclick="stDelChar(${i})">Xóa</button></td>
+        </tr>`).join('')}
+      </table></div>`;
+    }
+
+    function stCharInput(e) {
+      const t = e.target;
+      if (t.dataset.cf !== 'description') return;
+      stCur.story.characters[+t.dataset.ci].description = t.value;
+      stDirty();
+    }
+
+    function stCharChange(e) {
+      const t = e.target;
+      const f = t.dataset.cf;
+      const s = stCur.story;
+      if (!f || f === 'description') return;
+      if (t.dataset.ci === 'narrator') {
+        s.settings.narrator_voice = t.value;
+        stStale(l => l.speaker === stOpts.narrator);
+        return stDirty();
+      }
+      const c = s.characters[+t.dataset.ci];
+      if (f === 'name') {
+        const name = t.value.trim();
+        if (!name || name === stOpts.narrator || s.characters.some(o => o !== c && o.name === name)) {
+          t.value = c.name;
+          return alert('Tên nhân vật trống hoặc bị trùng.');
+        }
+        s.lines.forEach(l => { if (l.speaker === c.name) l.speaker = name; });
+        c.name = name;
+        stRenderFilters();
+        stRenderScript();
+      } else {
+        c[f] = t.value;
+        stStale(l => l.speaker === c.name); // giọng/giới tính/tuổi đổi thì giọng tự chọn có thể đổi
+      }
+      stDirty();
+    }
+
+    function stAddChar() {
+      const name = (prompt('Tên nhân vật mới:') || '').trim();
+      if (!name) return;
+      const s = stCur.story;
+      if (name === stOpts.narrator || s.characters.some(c => c.name === name)) return alert('Tên nhân vật bị trùng.');
+      s.characters.push({ name, gender: 'male', age_group: 'adult', description: '', voice_id: '' });
+      stRenderChars();
+      stRenderFilters();
+      stRenderScript();
+      stDirty();
+    }
+
+    function stDelChar(i) {
+      const s = stCur.story;
+      const c = s.characters[i];
+      if (!confirm(`Xóa nhân vật "${c.name}"? Các câu của nhân vật này chuyển cho ${stOpts.narrator}.`)) return;
+      s.lines.forEach(l => { if (l.speaker === c.name) { l.speaker = stOpts.narrator; stCur.clips[l.id] = false; } });
+      s.characters.splice(i, 1);
+      stRenderChars();
+      stRenderFilters();
+      stRenderScript();
+      stDirty();
+    }
+
+    function stPlayVoice(key) {
+      const id = key === 'n' ? stCur.story.settings.narrator_voice : stCur.story.characters[key].voice_id;
+      if (!id) return alert('Nhân vật chưa chọn giọng (sẽ tự chọn khi đọc). Bấm "Gợi ý giọng tự động" để gán trước.');
+      playVoiceSample(stAudio, id, stEl('stVEmo_' + key).value, !stIsV9());
+    }
+
+    function stDesignVoices() {
+      const s = stCur.story;
+      const picked = [...document.querySelectorAll('#stCharsWrap .st-csel:checked')].map(b => s.characters[+b.dataset.i]).filter(Boolean);
+      let chars = picked.length ? picked : s.characters;
+      if (!chars.length) return alert('Truyện chưa có nhân vật nào ngoài người dẫn truyện.');
+      if (chars.length > 6) {
+        alert('Mỗi lần tạo tối đa 6 giọng: lấy 6 nhân vật đầu. Tích chọn nhân vật để tạo cho nhóm khác.');
+        chars = chars.slice(0, 6);
+      }
+      const desc = chars.map(c => `nhân vật ${c.name} (${c.gender === 'female' ? 'nữ' : 'nam'}, ${(ST_AGE_VI[c.age_group] || c.age_group).toLowerCase()}${c.description ? ', ' + c.description : ''})`).join('; ');
+      dsOpenAuto(chars.map(c => c.name), desc);
+    }
+
+    async function stSuggest() {
+      if (!(await stSave(false))) return;
+      await stBusy('Đang gợi ý giọng', async () => {
+        const d = await api(`/api/stories/${stId()}/suggest-voices`, { method: 'POST' });
+        stCur.story = d.story;
+        stSavedSeq = stEditSeq;
+        stRenderChars();
+        stRenderScript();
+      });
+    }
+
+    // ----- Kịch bản -----
+    const stChapters = () => (stCur.story.chapters.length ? stCur.story.chapters : [stCur.story.title || 'Chương 1']);
+    const stSpeakers = () => [stOpts.narrator, ...stCur.story.characters.map(c => c.name)];
+    const stNextId = () => stCur.story.lines.reduce((m, l) => Math.max(m, l.id), 0) + 1;
+
+    function stRenderFilters() {
+      const fill = (el, first, items) => {
+        const prev = el.value;
+        el.innerHTML = `<option value="">${first}</option>` + items.map(([v, label]) =>
+          `<option value="${escapeHtml(v)}">${escapeHtml(label)}</option>`).join('');
+        el.value = prev;
+        if (el.value !== prev) el.value = '';
+      };
+      fill(stEl('stFiltCh'), 'Tất cả chương', stChapters().map((n, i) => [String(i), `${i + 1}. ${n}`]));
+      fill(stEl('stFiltSpk'), 'Tất cả người nói', stSpeakers().map(n => [n, n]));
+    }
+
+    // Đánh dấu "cần đọc" các câu bị ảnh hưởng; chỉ vẽ lại bảng khi có thay đổi
+    function stStale(pred) {
+      let changed = false;
+      stCur.story.lines.forEach(l => {
+        if (pred(l) && stCur.clips[l.id]) { stCur.clips[l.id] = false; changed = true; }
+      });
+      if (changed) stRenderScript();
+    }
+
+    function stRenderScript() {
+      const s = stCur.story;
+      const chF = stEl('stFiltCh').value;
+      const spF = stEl('stFiltSpk').value;
+      const idx = [];
+      s.lines.forEach((l, i) => {
+        if ((chF === '' || l.chapter === +chF) && (spF === '' || l.speaker === spF)) idx.push(i);
+      });
+      const pages = Math.max(1, Math.ceil(idx.length / ST_PAGE));
+      stPage = Math.min(Math.max(0, stPage), pages - 1);
+      stShown = idx.length;
+      stRenderInfo();
+      const opts = (list, cur) => {
+        const all = list.some(o => o.id === cur) ? list : [...list, { id: cur, label: cur }];
+        return all.map(o => `<option value="${escapeHtml(o.id)}" ${o.id === cur ? 'selected' : ''}>${escapeHtml(o.label)}</option>`).join('');
+      };
+      const chOpts = stChapters().map((n, i) => ({ id: String(i), label: `${i + 1}. ${n}` }));
+      const spOpts = stSpeakers().map(n => ({ id: n, label: n }));
+      const rows = idx.slice(stPage * ST_PAGE, (stPage + 1) * ST_PAGE).map(i => {
+        const l = s.lines[i];
+        return `<tr data-li="${i}">
+          <td>${stStateCell(l)}</td>
+          <td><select data-f="chapter">${opts(chOpts, String(l.chapter))}</select></td>
+          <td><select data-f="speaker">${opts(spOpts, l.speaker)}</select></td>
+          <td><select data-f="emotion">${opts(stOpts.emotions, l.emotion)}</select>
+            <input type="number" data-f="emotion_intensity" min="0" max="1" step="0.05" value="${Number(l.emotion_intensity)}" title="Cường độ cảm xúc 0-1" style="margin-top:4px;" /></td>
+          <td><select data-f="pace">${opts(stOpts.paces, l.pace)}</select></td>
+          <td><textarea data-f="text" rows="2">${escapeHtml(l.text)}</textarea>
+            <input type="text" data-f="speak_text" value="${escapeHtml(l.speak_text)}" placeholder="Cách đọc khác (trống = đọc như chữ)" style="margin-top:4px;" /></td>
+          <td><input type="number" data-f="pause_after_ms" min="0" max="5000" step="50" value="${Number(l.pause_after_ms)}" style="width:90px;" /></td>
+          <td style="white-space:nowrap;">${stActCell(i, l)}</td>
+        </tr>`;
+      }).join('');
+      stEl('stScriptWrap').innerHTML = idx.length
+        ? `<div class="tbl-wrap"><table class="cast-table story-table">
+            <tr><th>#</th><th>Chương</th><th>Người nói</th><th>Cảm xúc / cường độ</th><th>Nhịp</th><th>Lời (chữ hiển thị / cách đọc)</th><th>Nghỉ sau (ms)</th><th></th></tr>
+            ${rows}</table></div>`
+        : '<div class="muted">Không có câu nào.</div>';
+      const pager = pages > 1
+        ? `<button class="btn secondary" onclick="stGoPage(-1)" ${stPage ? '' : 'disabled'}>‹ Trước</button>
+           <span class="muted">Trang ${stPage + 1}/${pages}</span>
+           <button class="btn secondary" onclick="stGoPage(1)" ${stPage < pages - 1 ? '' : 'disabled'}>Sau ›</button>`
+        : '';
+      stEl('stPager').innerHTML = pager;
+      stEl('stPager2').innerHTML = pager;
+      stRenderSel();
+    }
+
+    let stShown = 0; // số câu đang hiện theo bộ lọc
+    function stRenderInfo() {
+      const s = stCur.story;
+      const done = s.lines.filter(l => stCur.clips[l.id]).length;
+      stEl('stScriptInfo').textContent = `${s.lines.length} câu: đã đọc ${done}, cần đọc ${s.lines.length - done}. Đang hiện ${stShown} câu theo bộ lọc.`;
+    }
+
+    function stStateCell(l) {
+      const ok = !!stCur.clips[l.id];
+      return `${ok ? `<input type="checkbox" class="st-sel" title="Chọn để đọc lại" ${stSel.has(l.id) ? 'checked' : ''} style="width:auto;" /> ` : ''}${Number(l.id)}<div><span class="badge st-state ${ok ? 'st-ok' : 'st-todo'}">${ok ? 'đã đọc' : 'cần đọc'}</span></div>`;
+    }
+
+    function stActCell(i, l) {
+      const ok = !!stCur.clips[l.id];
+      return `<button class="btn secondary st-play" ${ok ? '' : 'disabled'} title="Nghe câu đã đọc" onclick="stPlayLine(${i})">▶</button>
+            ${ok ? `<button class="btn secondary st-reread" title="Đọc lại câu này (ra bản khác)" onclick="stReread([${Number(l.id)}])">↻</button>` : ''}
+            <button class="btn secondary" title="Tách câu tại con trỏ" onclick="stSplitLine(${i})">✂</button>
+            <button class="btn secondary" title="Thêm câu phía sau" onclick="stAddLine(${i})">+</button>
+            <button class="btn danger" title="Xóa câu" onclick="stDelLine(${i})">🗑</button>`;
+    }
+
+    // Lưu tự động trả trạng thái clip mới mà số dòng không đổi: chỉ cập nhật ô trạng thái và nút từng dòng,
+    // không vẽ lại cả bảng để giữ con trỏ ở ô đang gõ
+    function stRefreshStates() {
+      document.querySelectorAll('#stScriptWrap tr[data-li]').forEach(tr => {
+        const i = +tr.dataset.li;
+        const l = stCur.story.lines[i];
+        if (!l) return;
+        tr.cells[0].innerHTML = stStateCell(l);
+        tr.cells[tr.cells.length - 1].innerHTML = stActCell(i, l);
+      });
+      stRenderInfo();
+      stRenderSel();
+    }
+
+    function stRenderSel() {
+      [...stSel].forEach(id => { if (!stCur.clips[id]) stSel.delete(id); });
+      const b = stEl('stRereadBtn');
+      b.disabled = !stSel.size;
+      b.textContent = `↻ Đọc lại các câu đã chọn${stSel.size ? ` (${stSel.size})` : ''}`;
+    }
+
+    // Xóa clip đã đọc của các câu (không có seed nên lần "Tạo audio" sau ra bản khác)
+    async function stReread(ids) {
+      if (!ids.length) return;
+      if (!(await stSave(false))) return;
+      const sid = stCur.story.id;
+      try {
+        const d = await api(`/api/stories/${encodeURIComponent(sid)}/reread`, { method: 'POST', headers: ST_JSON, body: JSON.stringify({ line_ids: ids }) });
+        if (!stCur || stCur.story.id !== sid) return;
+        if (d.clips) stCur.clips = d.clips;
+        else ids.forEach(id => { stCur.clips[id] = false; });
+      } catch (e) {
+        return alert('Không đọc lại được: ' + e.message);
+      }
+      ids.forEach(id => stSel.delete(id));
+      stRenderScript();
+      stEl('stScriptInfo').textContent += ' Bấm "Tạo audio" để đọc lại các câu đã đánh dấu.';
+    }
+
+    function stRereadSelected() { stReread([...stSel]); }
+
+    function stGoPage(delta) {
+      stPage += delta;
+      stRenderScript();
+      stEl('stScriptInfo').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function stLineInput(e) {
+      const t = e.target;
+      const f = t.dataset.f;
+      const tr = t.closest('tr[data-li]');
+      if (tr && t.classList.contains('st-sel')) {
+        const id = stCur.story.lines[+tr.dataset.li].id;
+        if (t.checked) stSel.add(id); else stSel.delete(id);
+        return stRenderSel();
+      }
+      if (!f || !tr) return;
+      const l = stCur.story.lines[+tr.dataset.li];
+      if (f === 'chapter') l.chapter = parseInt(t.value, 10) || 0;
+      else if (f === 'emotion_intensity') l.emotion_intensity = Math.min(1, Math.max(0, parseFloat(t.value) || 0));
+      else if (f === 'pause_after_ms') l.pause_after_ms = Math.min(5000, Math.max(0, parseInt(t.value, 10) || 0));
+      else l[f] = t.value;
+      // Câu có "cách đọc khác" thì sửa chữ hiển thị không đổi âm thanh; cảm xúc tắt thì sửa cảm xúc cũng vậy
+      const noAudio = f === 'chapter' || f === 'pause_after_ms'
+        || (f === 'text' && (l.speak_text || '').trim())
+        || ((f === 'emotion' || f === 'emotion_intensity') && stCur.story.settings.emotion_mode === 'off');
+      if (!noAudio && stCur.clips[l.id]) {
+        stCur.clips[l.id] = false;
+        const b = tr.querySelector('.st-state');
+        b.className = 'badge st-state st-todo';
+        b.textContent = 'cần đọc';
+        tr.querySelector('.st-play').disabled = true;
+        tr.querySelector('.st-reread')?.remove();
+        tr.querySelector('.st-sel')?.remove();
+        stRenderSel();
+      }
+      stDirty();
+    }
+
+    function stPlayLine(i) {
+      const l = stCur.story.lines[i];
+      stAudio.src = `/api/stories/${stId()}/lines/${Number(l.id)}/audio?t=${Date.now()}`;
+      stAudio.play().catch(() => alert('Chưa có clip đã đọc cho câu này.'));
+    }
+
+    function stSplitLine(i) {
+      const s = stCur.story;
+      const l = s.lines[i];
+      const text = l.text;
+      const ta = document.querySelector(`#stScriptWrap tr[data-li="${i}"] textarea`);
+      let pos = ta ? ta.selectionStart : 0;
+      if (!(pos > 0 && pos < text.length)) {
+        // Không đặt con trỏ: tách ở ranh giới câu, rồi dấu phẩy, rồi khoảng trắng gần giữa nhất
+        for (const re of [/[.!?…]+["'”»)]*\s+/g, /[,;:]\s+/g, /\s+/g]) {
+          const cuts = [...text.matchAll(re)].map(m => m.index + m[0].length).filter(p => p < text.length);
+          if (cuts.length) {
+            pos = cuts.sort((a, b) => Math.abs(a - text.length / 2) - Math.abs(b - text.length / 2))[0];
+            break;
+          }
+        }
+      }
+      const a = text.slice(0, pos).trim();
+      const b = text.slice(pos).trim();
+      if (!a || !b) return alert('Không tách được: đặt con trỏ vào giữa câu rồi bấm ✂.');
+      const nl = { ...l, id: stNextId(), text: b, speak_text: '' };
+      l.text = a;
+      l.speak_text = '';
+      l.pause_after_ms = s.settings.line_pause_ms;
+      stCur.clips[l.id] = false;
+      s.lines.splice(i + 1, 0, nl);
+      stRenderScript();
+      stDirty();
+    }
+
+    function stAddLine(i) {
+      const s = stCur.story;
+      const base = s.lines[i] || { chapter: 0 };
+      s.lines.splice(i + 1, 0, {
+        id: stNextId(), chapter: base.chapter, speaker: stOpts.narrator, text: '', speak_text: '',
+        emotion: 'neutral', emotion_intensity: 0.5, delivery: 'natural', pace: 'normal',
+        pause_after_ms: s.settings.line_pause_ms, nonverbal_cue: null,
+      });
+      stRenderScript();
+      stDirty();
+    }
+
+    function stDelLine(i) {
+      const l = stCur.story.lines[i];
+      if (!confirm(`Xóa câu #${l.id}: "${l.text.slice(0, 80)}"?`)) return;
+      stCur.story.lines.splice(i, 1);
+      stSel.delete(l.id);
+      delete stCur.clips[l.id];
+      stRenderScript();
+      stDirty();
+    }
+
+    async function stRescript() {
+      const mode = stEl('stRescriptMode').value;
+      if (!confirm('Làm lại kịch bản từ văn bản gốc? Mọi chỉnh sửa trong bảng kịch bản sẽ bị thay thế.')) return;
+      if (!(await stSave(false))) return;
+      const id = stCur.story.id;
+      await stBusy(mode === 'llm' ? 'Đang gửi việc phân vai lại cho Gemini' : 'Đang tạo lại kịch bản', async () => {
+        const d = await api(`/api/stories/${encodeURIComponent(id)}/script`, { method: 'POST', headers: ST_JSON, body: JSON.stringify({ mode }) });
+        await stLoad(id);
+        if (d.job) stWatchScript(id, d.job.id);
+        stShowNotes(d.notes);
+      });
+    }
+
+    // ----- Tùy chọn đọc, hậu kỳ -----
+    function stFillSettings(st = stCur.story.settings) {
+      stEl('stTtsEngine').value = st.tts_engine || 'vieneu_48k';
+      stEl('stEmoMode').value = st.emotion_mode;
+      stEl('stSpeed').value = st.speed;
+      stEl('stPauseLine').value = st.line_pause_ms;
+      stEl('stPausePara').value = st.paragraph_pause_ms;
+      stEl('stPauseChap').value = st.chapter_pause_ms;
+      stEl('stPron').value = Object.entries(st.pronunciations || {}).map(([w, r]) => `${w} = ${r}`).join('\n');
+      stEl('stBgmVol').value = st.bgm_volume;
+      stEl('stBgmVolLabel').textContent = Math.round(st.bgm_volume * 100) + '%';
+      ['mp3', 'm4b', 'flac'].forEach(f => { stEl('stFmt_' + f).checked = (st.export_formats || []).includes(f); });
+      stEl('stPublish').checked = !!st.publish_to_library;
+    }
+
+    function stReadSettings(base) {
+      const num = (id, lo, hi, def) => {
+        const v = parseFloat(stEl(id).value);
+        return isNaN(v) ? def : Math.min(hi, Math.max(lo, v));
+      };
+      const pron = {};
+      stEl('stPron').value.split('\n').forEach(line => {
+        const k = line.indexOf('=');
+        const w = line.slice(0, k).trim();
+        const r = line.slice(k + 1).trim();
+        if (k > 0 && w && r) pron[w] = r;
+      });
+      const fmts = ['mp3', 'm4b', 'flac'].filter(f => stEl('stFmt_' + f).checked);
+      return {
+        ...base,
+        tts_engine: stEl('stTtsEngine').value || 'vieneu_48k',
+        emotion_mode: stEl('stEmoMode').value,
+        speed: num('stSpeed', 0.8, 1.3, 1),
+        line_pause_ms: Math.round(num('stPauseLine', 0, 5000, 350)),
+        paragraph_pause_ms: Math.round(num('stPausePara', 0, 5000, 900)),
+        chapter_pause_ms: Math.round(num('stPauseChap', 0, 5000, 2000)),
+        pronunciations: pron,
+        bgm_volume: num('stBgmVol', 0, 1, 0.15),
+        export_formats: fmts.length ? fmts : ['mp3'],
+        publish_to_library: stEl('stPublish').checked,
+      };
+    }
+
+    function stSettingsInput() {
+      stEl('stBgmVolLabel').textContent = Math.round(parseFloat(stEl('stBgmVol').value) * 100) + '%';
+      if (!stCur) return;
+      const old = stCur.story.settings;
+      const nw = stReadSettings(old);
+      if (JSON.stringify(old) === JSON.stringify(nw)) return;
+      stCur.story.settings = nw;
+      // Mức nghỉ đã chép vào từng dòng khi tạo kịch bản: đổi mức thì đổi theo các dòng đang dùng mức cũ
+      const remap = [['chapter_pause_ms'], ['paragraph_pause_ms'], ['line_pause_ms']]
+        .filter(([k]) => old[k] !== nw[k]).map(([k]) => [old[k], nw[k]]);
+      if (remap.length) {
+        stCur.story.lines.forEach(l => {
+          const hit = remap.find(([from]) => l.pause_after_ms === from);
+          if (hit) l.pause_after_ms = hit[1];
+        });
+        stRenderScript();
+      }
+      if (old.tts_engine !== nw.tts_engine) stRenderChars(); // danh sách giọng theo engine
+      if (old.tts_engine !== nw.tts_engine || old.emotion_mode !== nw.emotion_mode || old.speed !== nw.speed
+        || JSON.stringify(old.pronunciations) !== JSON.stringify(nw.pronunciations)) stStale(() => true);
+      stDirty();
+    }
+
+    function stRenderPost() {
+      const s = stCur.story;
+      const img = stEl('stCoverImg');
+      if (s.has_cover) {
+        img.src = `/stories/${stId()}/cover?t=${Date.now()}`;
+        img.style.display = '';
+        stEl('stCoverNote').textContent = '';
+      } else {
+        img.removeAttribute('src');
+        img.style.display = 'none';
+        stEl('stCoverNote').textContent = 'Chưa có ảnh bìa: khi xuất bản sẽ tự tạo ảnh từ tên truyện.';
+      }
+      stEl('stBgmNote').textContent = s.has_bgm ? '✅ Đã có nhạc nền.' : 'Chưa có nhạc nền.';
+      stEl('stBgmDel').style.display = s.has_bgm ? '' : 'none';
+    }
+
+    async function stUploadFile(input, kind, msg) {
+      const file = input.files[0];
+      if (!file || !stCur) return;
+      const fd = new FormData();
+      fd.append('file', file);
+      await stBusy(msg, async () => {
+        await api(`/api/stories/${stId()}/${kind}`, { method: 'POST', body: fd });
+        stCur.story[kind === 'cover' ? 'has_cover' : 'has_bgm'] = true;
+        stRenderPost();
+      });
+      input.value = '';
+    }
+
+    const stUploadCover = input => stUploadFile(input, 'cover', 'Đang tải ảnh bìa');
+    const stUploadBgm = input => stUploadFile(input, 'bgm', 'Đang tải nhạc nền');
+
+    async function stDeleteBgm() {
+      if (!confirm('Bỏ nhạc nền của truyện này?')) return;
+      await stBusy('Đang bỏ nhạc nền', async () => {
+        await api(`/api/stories/${stId()}/bgm`, { method: 'DELETE' });
+        stCur.story.has_bgm = false;
+        stRenderPost();
+      });
+    }
+
+    // ----- Lưu, tạo audio, kết quả -----
+    function stSaveState(text) { stEl('stSaveState').textContent = text; }
+
+    function stTitleEdit() {
+      stCur.story.title = stEl('stEdTitle').value;
+      stDirty();
+    }
+
+    function stDirty() {
+      stEditSeq++;
+      stSaveState('Có thay đổi chưa lưu (tự lưu sau 1,5 giây)...');
+      clearTimeout(stSaveTimer);
+      stSaveTimer = setTimeout(() => stSave(true), 1500);
+    }
+
+    async function stFlushSave() {
+      if (!stCur || stEditSeq === stSavedSeq) return true;
+      return stSave(true);
+    }
+
+    async function stSave(quiet) {
+      if (!stCur) return false;
+      clearTimeout(stSaveTimer);
+      if (stScripting()) {
+        stSaveState('Gemini đang phân vai: tạm chưa lưu.');
+        return false;
+      }
+      const s = stCur.story;
+      const seq = stEditSeq;
+      s.title = s.title.trim() || 'Truyện chưa đặt tên';
+      stSaveState('Đang lưu...');
+      try {
+        const d = await api(`/api/stories/${encodeURIComponent(s.id)}`, { method: 'PUT', headers: ST_JSON, body: JSON.stringify(s) });
+        if (stCur && stCur.story.id === s.id) {
+          stSavedSeq = seq;
+          // Chỉ nhận bản server trả về khi không có sửa đổi mới trong lúc chờ
+          if (stEditSeq === seq) {
+            const sameRows = d.story.lines.length === s.lines.length;
+            stCur.story = d.story;
+            // giọng tự chọn đã được chốt ở server; chỉ cập nhật khi trạng thái clip đổi (giữ focus ô đang sửa)
+            if (d.clips && JSON.stringify(d.clips) !== JSON.stringify(stCur.clips)) {
+              stCur.clips = d.clips;
+              if (sameRows) stRefreshStates(); else stRenderScript();
+            }
+          }
+          stSaveState(stEditSeq === seq ? 'Đã lưu.' : 'Có thay đổi chưa lưu...');
+          const it = stStories.find(x => x.id === s.id);
+          if (it && it.title !== d.story.title) { it.title = d.story.title; stRenderList(); }
+        }
+        return true;
+      } catch (e) {
+        stSaveState('Lỗi lưu: ' + e.message);
+        if (!quiet) alert('Không lưu được: ' + e.message);
+        return false;
+      }
+    }
+
+    async function stRender(btn) {
+      await withBtn(btn, async () => {
+        if (!(await stSave(false))) return;
+        const force = stEl('stForce').checked;
+        if (force && !confirm('Đọc lại tất cả câu? Sẽ tốn thời gian GPU hơn vì bỏ hết clip đã đọc.')) return;
+        try {
+          const d = await api(`/api/stories/${stId()}/render`, { method: 'POST', headers: ST_JSON, body: JSON.stringify({ force }) });
+          stJobId = d.job.id;
+        } catch (e) {
+          return alert('Không tạo được job: ' + e.message);
+        }
+        stEl('stForce').checked = false;
+        await refreshJobs();
+        switchTab('jobs');
+      });
+    }
+
+    // Gọi từ refreshJobs mỗi 4 giây: theo dõi job của truyện đang mở, xong thì nạp kết quả
+    function storyJobsHook(jobs) {
+      if (!stCur) return;
+      const sid = stCur.story.id;
+      const j = stJobId ? jobs.find(x => x.id === stJobId) : jobs.find(x => x.story_id === sid && x.kind !== 'script' && !isJobDone(x));
+      if (!j) return;
+      stJobId = j.id;
+      const label = JOB_STATUS_VI[j.status] || j.status;
+      if (!isJobDone(j)) {
+        stEl('stJobState').textContent = `Đang tạo audio: ${label} (${j.progress ?? 0}%)`;
+        return;
+      }
+      stEl('stJobState').textContent = `Job gần nhất: ${label}${j.error ? ' - ' + j.error : ''}`;
+      stJobId = '';
+      stAfterJob(sid);
+    }
+
+    async function stAfterJob(sid) {
+      try {
+        const d = await api(`/api/stories/${encodeURIComponent(sid)}`);
+        if (!stCur || stCur.story.id !== sid) return;
+        stCur.clips = d.clips || {};
+        // Chỉ nhận các trường do job ghi, giữ nguyên chỉnh sửa chưa lưu
+        for (const k of ['outputs', 'duration_sec', 'library_item_id', 'last_job_id', 'has_cover']) stCur.story[k] = d.story[k];
+        stRenderScript();
+        stRenderPost();
+        stRenderOutputs();
+      } catch (e) {
+        console.warn('Không nạp lại được truyện sau job', e);
+      }
+      refreshStoryList();
+    }
+
+    function stRenderOutputs() {
+      const s = stCur.story;
+      const o = s.outputs || {};
+      const base = `/api/stories/${stId()}/files/`;
+      const ver = encodeURIComponent(s.last_job_id || s.updated_at || '');
+      const links = ['mp3', 'm4b', 'flac', 'srt'].filter(f => o[f])
+        .map(f => `<a class="btn secondary" href="${base}${f}?v=${ver}" download>⬇ ${f.toUpperCase()}</a>`).join(' ');
+      const play = o.mp3 ? 'mp3' : (o.m4b ? 'm4b' : '');
+      stEl('stOutputs').innerHTML = (links || play)
+        ? `<div>
+            ${s.duration_sec ? `<span class="badge">Thời lượng ${fmtTime(s.duration_sec * 1000)}</span>` : ''}
+            ${s.library_item_id ? '<span class="badge st-ok">Đã có trong Kho phim (catalog "Truyện Nói" trên Nuvio TV)</span>' : ''}
+          </div>
+          <div>${links}</div>
+          ${play ? `<audio controls preload="none" src="${base}${play}?v=${ver}" style="width:100%; margin-top:10px;"></audio>` : ''}`
+        : '<div class="muted">Chưa xuất audio lần nào.</div>';
+    }
+
+    function stRenderAll() {
+      stEl('stEdTitle').value = stCur.story.title;
+      stRenderSrcNote();
+      stRenderChars();
+      stRenderFilters();
+      stRenderScript();
+      stRenderPost();
+      stRenderOutputs();
+    }
+
+    // Hỏi job mỗi 4 giây; bỏ lượt khi tab trình duyệt bị ẩn hoặc lượt trước chưa xong
+    let pollBusy = false;
+    async function pollTick() {
+      if (document.hidden || pollBusy) return;
+      pollBusy = true;
+      try {
+        await refreshJobs();
+        if (activeTab === 'library') await refreshLibrary();
+        document.getElementById('offlineBar').hidden = true;
+      } catch (e) {
+        document.getElementById('offlineBar').hidden = false;
+      } finally {
+        pollBusy = false;
+      }
+    }
+
+    (async function init() {
+      // Mỗi bước bọc riêng: một bước lỗi không làm dừng phần còn lại của trang
+      const step = async (name, fn) => {
+        try { await fn(); } catch (e) { console.warn('Lỗi khởi tạo: ' + name, e); }
+      };
+      await step('tab', () => {
+        const h = location.hash.slice(1);
+        if (h && h !== 'create') switchTab(h);
+      });
+      await step('story-ui', () => { stSetMode('compose'); stRenderSrcNote(); });
+      await step('design', () => {
+        dsRender();
+        const last = localStorage.getItem(DS_STORE);
+        if (last) dsWatch(last);
+      });
+      step('story-options', loadStoryOptions);
+      if (activeTab !== 'story') step('stories', refreshStoryList);
+      await step('config', loadConfig);
+      await step('narrators', loadNarratorVoices);
+      step('voice-bank', loadVoiceBank);
+      await pollTick();
+      if (activeTab !== 'library') await step('library', refreshLibrary);
+      setInterval(pollTick, 4000);
+    })();
+  </script>
+</body>
+</html>

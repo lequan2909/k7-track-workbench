@@ -1,0 +1,36 @@
+[project]
+name = "thuyet-minh"
+version = "0.1.0"
+description = "Personal audio and subtitle synchronization workbench"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.44.2",
+    "fastapi>=0.115.0",
+    "faster-whisper>=1.2.1",
+    "ffsubsync>=0.5.1",
+    "httpx>=0.27.0",
+    "pydantic>=2.9.0",
+    "python-multipart>=0.0.12",
+    "uvicorn[standard]>=0.32.0",
+]
+
+[project.scripts]
+thuyet-minh = "thuyet_minh.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/thuyet_minh"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.8.0",
+]
+
+[tool.ruff]
+extend-exclude = ["tmp", "library", "voices", ".agents"]
